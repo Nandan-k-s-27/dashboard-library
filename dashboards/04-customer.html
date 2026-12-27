@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/style.css"></head><body><script src="../vendor/echarts.min.js"></script><script src="../assets/core.js"></script><script>
+const {int,fmt}=DB;
+DB.init({id:'04-customer',title:'Customer journey',sub:'Acquisition to retention: flow, conversion and loyalty.'});
+const add=DB.card;
+add({id:'sankey',title:'Traffic flow: source → page → outcome',w:8,h:340,tags:['Sankey Diagram'],
+ use:'Where volume comes from and where it goes.',avoid:'Dozens of tiny links.',design:'Link width is volume; node labels sit beside nodes.',
+ option:t=>({tooltip:{},series:[{type:'sankey',left:4,right:90,nodeGap:12,label:{color:t.ink},lineStyle:{color:'gradient',opacity:.35},data:['Search','Social','Email','Landing','Product','Pricing','Purchase','Exit'].map(name=>({name})),links:[['Search','Landing',420],['Search','Product',180],['Social','Landing',260],['Email','Pricing',150],['Landing','Product',390],['Landing','Exit',290],['Product','Pricing',340],['Product','Exit',230],['Pricing','Purchase',260],['Pricing','Exit',230]].map(([source,target,value])=>({source,target,value}))}]})});
+add({id:'funnelan',title:'Funnel analysis: conversion by step',w:4,h:340,tags:['Funnel Analysis','Bar Chart'],
+ use:'Step conversion where the numbers matter more than the shape.',avoid:'Hiding the step-to-step rate.',design:'Horizontal bars are easier to read than a funnel; labels carry rate from previous step.',
+ option:t=>{const n=['Visit','Sign up','Activate','Trial','Pay'],v=[12000,4800,2900,1500,620];return {tooltip:{},grid:{left:8,right:90,top:8,bottom:8,containLabel:true},xAxis:{show:false},yAxis:{type:'category',data:n,inverse:true},series:[{type:'bar',data:v,itemStyle:{borderRadius:[0,4,4,0]},label:{show:true,position:'right',color:t.ink,formatter:p=>fmt(p.value)+(p.dataIndex?'  '+Math.round(p.value/v[p.dataIndex-1]*100)+'%':'')}}]};}});
+const cohorts=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug'];
+const ret=cohorts.map((_,i)=>Array.from({length:8-i},(_,k)=>k?Math.round(62*Math.pow(k,-.45)+i*2.2+int(-3,3)):100));
+add({id:'cohort',title:'Cohort analysis: % still active',sub:'Rows = signup month, columns = months since signup',w:7,h:320,tags:['Cohort Analysis','Heatmap'],
+ use:'Comparing retention of different signup groups.',avoid:'Rainbow scales.',design:'One hue, darker = more; value printed in every cell because it is a table.',
+ option:t=>({tooltip:{},grid:{left:8,right:8,top:24,bottom:8,containLabel:true},xAxis:{type:'category',position:'top',data:Array.from({length:8},(_,i)=>'M'+i)},yAxis:{type:'category',data:cohorts,inverse:true},visualMap:{show:false,min:10,max:100,inRange:{color:t.q.slice(0,6)}},series:[{type:'heatmap',itemStyle:{borderColor:t.surface,borderWidth:2},label:{show:true,color:t.dark?'#fff':'#0b0b0b',formatter:p=>p.value[2]<60?p.value[2]:`{w|${p.value[2]}}`,rich:{w:{color:t.dark?'#0b0b0b':'#fff'}}},data:ret.flatMap((r,y)=>r.map((v,x)=>[x,y,v]))}]})});
+add({id:'retention',title:'Retention curves',w:5,h:320,tags:['Retention Analysis','Line Chart'],
+ use:'Where the curve flattens is your loyal base.',avoid:'Plotting every cohort at once.',design:'Three cohorts only; end labels replace a legend.',
+ option:t=>({tooltip:{trigger:'axis'},grid:{left:8,right:40,top:12,bottom:8,containLabel:true},xAxis:{type:'category',data:Array.from({length:8},(_,i)=>'M'+i),boundaryGap:false},yAxis:{axisLabel:{formatter:'{value}%'}},series:[0,1,2].map(i=>({name:cohorts[i],type:'line',data:ret[i],endLabel:{show:true,formatter:cohorts[i],color:t.ink}}))})});
+add({id:'chord',title:'Chord: users switching between plans',w:4,h:300,tags:['Chord Diagram'],
+ use:'Two-way flows among a few groups.',avoid:'Readers new to the form; a matrix is clearer.',design:'Ribbons translucent so overlaps stay readable.',
+ option:t=>({tooltip:{},series:[{type:'chord',radius:['62%','70%'],label:{show:true,color:t.ink},lineStyle:{color:'source',opacity:.4},data:['Free','Basic','Pro','Team'].map(name=>({name})),links:[['Free','Basic',60],['Basic','Pro',35],['Pro','Team',20],['Basic','Free',18],['Free','Pro',14],['Team','Pro',6]].map(([source,target,value])=>({source,target,value}))}]})});
+add({id:'pie',title:'Pie: device share',w:4,h:300,tags:['Pie Chart'],
+ use:'2 to 5 slices with clearly different sizes.',avoid:'Similar slices, or more than 6.',design:'Labels outside with percent; no legend needed.',
+ option:t=>({tooltip:{},series:[{type:'pie',radius:'62%',itemStyle:{borderColor:t.surface,borderWidth:2},label:{color:t.ink,formatter:'{b}\n{d}%'},data:[{name:'Mobile',value:61},{name:'Desktop',value:31},{name:'Tablet',value:8}]}]})});
+add({id:'radar',title:'Radar: product satisfaction profile',w:4,h:300,tags:['Radar Chart'],
+ use:'Comparing the shape of 2 or 3 profiles.',avoid:'Precise reading, or many series.',design:'Outline plus a faint wash.',
+ option:t=>({legend:{left:0},tooltip:{},radar:{center:['50%','56%'],radius:'64%',axisName:{color:t.ink2},splitArea:{show:false},splitLine:{lineStyle:{color:t.grid}},axisLine:{lineStyle:{color:t.grid}},indicator:['Speed','Design','Price','Support','Features'].map(name=>({name,max:100}))},series:[{type:'radar',areaStyle:{opacity:.1},data:[{name:'Ours',value:[82,74,55,68,90]},{name:'Competitor',value:[60,80,78,50,66]}]}]})});
+</script></body></html>

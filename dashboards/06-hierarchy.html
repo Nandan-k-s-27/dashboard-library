@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/style.css"></head><body><script src="../vendor/echarts.min.js"></script><script src="../assets/core.js"></script><script>
+const {int,fmt}=DB;
+DB.init({id:'06-hierarchy',title:'Hierarchy & networks',sub:'Nested structures and connections.'});
+const add=DB.card;
+const tree={name:'Company',children:[['Engineering',['Platform','Mobile','Data','QA']],['Sales',['Enterprise','SMB','Partners']],['Marketing',['Brand','Growth','Content']],['Operations',['Support','Finance','HR']]].map(([name,kids])=>({name,children:kids.map(k=>({name:k,value:int(8,60)}))}))};
+const colored=t=>tree.children.map((c,i)=>({...c,itemStyle:{color:t.s[i]},children:c.children.map(k=>({...k,itemStyle:{color:t.s[i]}}))}));
+add({id:'treemap',title:'Treemap: headcount (click to drill down)',w:6,h:320,tags:['Treemap','Drill-Down'],
+ use:'Part-to-whole across two levels with many items.',avoid:'Comparing similar rectangles precisely.',design:'2px gaps between tiles, larger gaps between groups; breadcrumb to go back.',
+ option:t=>({tooltip:{},series:[{type:'treemap',name:'All teams',top:0,left:0,right:0,bottom:24,roam:false,leafDepth:1,data:colored(t),label:{color:'#fff',formatter:'{b}\n{c}'},itemStyle:{borderColor:t.surface,gapWidth:2},breadcrumb:{itemStyle:{color:t.surface,borderColor:t.border,textStyle:{color:t.ink}}}}]})});
+add({id:'sunburst',title:'Sunburst: the same hierarchy as rings',w:6,h:320,tags:['Sunburst','Drill-Down','Expandable Visualizations'],
+ use:'Showing depth: inner ring parents, outer ring children.',avoid:'More than 3 rings.',design:'Child inherits parent hue. Click a sector to expand it.',
+ option:t=>({tooltip:{},series:[{type:'sunburst',radius:['14%','95%'],data:colored(t),itemStyle:{borderColor:t.surface,borderWidth:2},label:{color:'#fff',minAngle:12,fontSize:11},levels:[{},{},{itemStyle:{opacity:.75},label:{position:'inside'}}]}]})});
+const node=(name,...children)=>({name,children});
+add({id:'dendrogram',title:'Dendrogram: product similarity clusters',w:6,h:340,tags:['Dendrogram'],
+ use:'Result of hierarchical clustering.',avoid:'Reading leaf order as ranking.',design:'Right-angle links; labels only on leaves.',
+ option:t=>({tooltip:{},series:[{type:'tree',left:16,right:90,top:8,bottom:8,edgeShape:'polyline',symbolSize:6,initialTreeDepth:-1,lineStyle:{color:t.axis},label:{show:false},leaves:{label:{show:true,position:'right',color:t.ink}},data:[node('',node('',node('',node('Phone'),node('Tablet')),node('Watch')),node('',node('',node('Laptop'),node('Desktop')),node('',node('Monitor'),node('TV'))),node('',node('Headset'),node('Speaker')))]}]})});
+add({id:'decision',title:'Decision tree: will the customer renew?',w:6,h:340,tags:['Decision Tree','Predictive Analytics','Expandable Visualizations'],
+ use:'Explaining a rule-based prediction.',avoid:'Trees deeper than 3 or 4 levels.',design:'Leaf colour = outcome, plus the words, so colour is not the only cue. Click a node to fold it.',
+ option:t=>{const leaf=(name,ok)=>({name:(ok?'✓ Renew ':'✗ Churn ')+name,itemStyle:{color:ok?t.good:t.crit,borderColor:ok?t.good:t.crit}});return {tooltip:{},series:[{type:'tree',orient:'TB',left:40,right:40,top:30,bottom:40,symbolSize:12,initialTreeDepth:-1,lineStyle:{color:t.axis},label:{position:'top',color:t.ink,fontSize:11},leaves:{label:{position:'bottom'}},data:[node('Logins/week > 3?',node('yes: Tickets > 5?',node('yes: Plan = Pro?',leaf('64%',1),leaf('58%',0)),leaf('91%',1)),node('no: Tenure > 1y?',leaf('55%',1),leaf('82%',0)))]}]};}});
+const names=['API','Auth','DB','Cache','Queue','Web','Mobile','Billing','Search','Logs','Mail','CDN'],links=[[5,0],[6,0],[5,11],[0,1],[0,2],[0,3],[0,4],[0,8],[7,2],[1,2],[1,3],[4,10],[4,7],[8,2],[0,9],[4,9]].map(([a,b])=>({source:names[a],target:names[b]}));
+const nodes=names.map((name,i)=>({name,category:i<5?0:i<9?1:2,symbolSize:14+links.filter(l=>l.source===name||l.target===name).length*4}));
+const net=(layout)=>t=>({tooltip:{},legend:{left:0},series:[{type:'graph',layout,top:60,bottom:60,left:60,right:60,roam:true,draggable:true,data:nodes,links,categories:[{name:'Core'},{name:'Product'},{name:'Infra'}],label:{show:true,position:'right',color:t.ink},lineStyle:{color:t.axis},force:{repulsion:220,edgeLength:70},circular:{rotateLabel:true},emphasis:{focus:'adjacency'}}]});
+add({id:'force',title:'Force-directed graph',sub:'Drag nodes; hover to isolate neighbours',w:6,h:340,tags:['Force-Directed Graph','Network Graph','Hover Tooltips','Zoom and Pan'],
+ use:'Finding clusters and hubs.',avoid:'Hundreds of nodes without filtering.',design:'Node size = number of connections.',option:net('force')});
+add({id:'circular',title:'Network graph: circular layout',w:6,h:340,tags:['Network Graph'],
+ use:'Stable positions for comparing snapshots.',avoid:'Dense graphs.',design:'Same data and colours as beside: entity keeps its colour.',option:net('circular')});
+add({id:'htable',title:'Hierarchical table with expandable rows',w:12,tags:['Hierarchical Table','Expandable Rows','Summary Footer'],
+ use:'Exact values with roll-ups.',avoid:'When the shape of the data is the message.',design:'Indent children; totals in the footer.',
+ render:el=>{const tot=c=>c.children.reduce((s,k)=>s+k.value,0);el.innerHTML='<table><thead><tr><th>Unit</th><th class="n">Headcount</th></tr></thead><tbody>'+tree.children.map((c,i)=>`<tr data-g="${i}" tabindex="0" style="cursor:pointer"><td>▸ <b>${c.name}</b></td><td class="n">${tot(c)}</td></tr>`+c.children.map(k=>`<tr data-c="${i}" hidden><td style="padding-left:32px">${k.name}</td><td class="n">${k.value}</td></tr>`).join('')).join('')+`</tbody><tfoot><tr><th>Total</th><th class="n">${tree.children.reduce((s,c)=>s+tot(c),0)}</th></tr></tfoot></table>`;
+  el.querySelectorAll('[data-g]').forEach(r=>{const go=()=>{const kids=el.querySelectorAll(`[data-c="${r.dataset.g}"]`),open=kids[0].hidden;kids.forEach(k=>k.hidden=!open);r.cells[0].firstChild.textContent=open?'▾ ':'▸ ';};r.onclick=go;r.onkeydown=e=>e.key==='Enter'&&go();});}});
+</script></body></html>

@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/style.css"></head><body><script src="../vendor/echarts.min.js"></script><script src="../assets/core.js"></script><script>
+const {gauss,rnd,int}=DB;
+DB.init({id:'05-statistics',title:'Statistics lab',sub:'Distributions, relationships and many-variable views.'});
+const add=DB.card;
+const q=(a,p)=>{const i=(a.length-1)*p,l=Math.floor(i);return a[l]+((a[l+1]??a[l])-a[l])*(i-l);};
+const groups=['Team A','Team B','Team C','Team D'],samples=groups.map((_,i)=>Array.from({length:120},(_,k)=>+(i===2?(k%2?gauss(38,4):gauss(62,4)):gauss(42+i*6,6+i*2)).toFixed(1)).sort((a,b)=>a-b));
+const all=samples.flat(),lo=20,step=4,bins=Array.from({length:18},(_,i)=>all.filter(v=>v>=lo+i*step&&v<lo+(i+1)*step).length);
+add({id:'histogram',title:'Histogram: response time (ms)',w:4,h:280,tags:['Histogram'],
+ use:'Shape of one numeric variable.',avoid:'Gaps between bars; bins are continuous.',design:'Bars touch, with a 2px seam.',
+ option:()=>({tooltip:{},xAxis:{type:'category',data:bins.map((_,i)=>lo+i*step)},yAxis:{},series:[{name:'Count',type:'bar',barCategoryGap:'5%',barMaxWidth:60,data:bins}]})});
+add({id:'distribution',title:'Statistical distribution vs normal curve',w:4,h:280,tags:['Statistical Distribution'],
+ use:'Checking whether data is roughly normal.',avoid:'Assuming it is without looking.',design:'Observed as bars, theory as a line, same unit.',
+ option:t=>{const m=all.reduce((a,b)=>a+b)/all.length,sd=Math.sqrt(all.reduce((s,v)=>s+(v-m)**2,0)/all.length);return {legend:{left:0},tooltip:{trigger:'axis'},xAxis:{type:'category',data:bins.map((_,i)=>lo+i*step+2)},yAxis:{},series:[{name:'Observed',type:'bar',barCategoryGap:'5%',barMaxWidth:60,itemStyle:{opacity:.45},data:bins},{name:'Normal',type:'line',smooth:true,showSymbol:false,data:bins.map((_,i)=>+(all.length*step*Math.exp(-.5*((lo+i*step+2-m)/sd)**2)/(sd*Math.sqrt(6.2832))).toFixed(1))}]};}});
+add({id:'box',title:'Box plot: score by team',w:4,h:280,tags:['Box Plot'],
+ use:'Median, spread and outliers across groups.',avoid:'Audiences unfamiliar with quartiles; add a note.',design:'Light fill, solid outline. Note how it hides Team C’s two peaks.',
+ option:t=>({tooltip:{},xAxis:{type:'category',data:groups},yAxis:{scale:true},series:[{name:'min, Q1, median, Q3, max',type:'boxplot',itemStyle:{color:t.wash,borderColor:t.s[0]},data:samples.map(a=>[a[0],q(a,.25),q(a,.5),q(a,.75),a.at(-1)])}]})});
+add({id:'violin',title:'Violin plot: same data, full shape',w:4,h:280,tags:['Violin Plot'],
+ use:'When a distribution may have several peaks.',avoid:'Very small samples.',design:'Mirrored density with a median dot. Team C is clearly bimodal.',
+ option:t=>({tooltip:{formatter:p=>`${p.name}: median ${q(samples[p.dataIndex],.5).toFixed(1)}`},xAxis:{type:'category',data:groups},yAxis:{min:20,max:85},series:[{name:'Median',type:'custom',data:samples.map((a,i)=>[i,+q(a,.5).toFixed(1)]),encode:{x:0,y:1},renderItem:(p,api)=>{const a=samples[p.dataIndex],h=2.5,ys=[],d=[];for(let y=22;y<=84;y+=1){ys.push(y);d.push(a.reduce((s,v)=>s+Math.exp(-.5*((y-v)/h)**2),0));}
+   const w=api.size([1,0])[0]*.4/Math.max(...d),x=api.coord([p.dataIndex,0])[0],L=ys.map((y,k)=>[x-d[k]*w,api.coord([0,y])[1]]),R=ys.map((y,k)=>[x+d[k]*w,api.coord([0,y])[1]]).reverse();
+   return {type:'group',children:[{type:'polygon',shape:{points:L.concat(R)},style:{fill:t.wash,stroke:t.s[0],lineWidth:1.5}},{type:'circle',shape:{cx:x,cy:api.coord([0,api.value(1)])[1],r:4},style:{fill:t.s[0],stroke:t.surface,lineWidth:2}}]};}}]})});
+const pts=Array.from({length:90},()=>{const x=rnd(5,95);return [+x.toFixed(1),+(12+.7*x+gauss(0,9)).toFixed(1)];});
+const n=pts.length,sx=pts.reduce((s,p)=>s+p[0],0)/n,sy=pts.reduce((s,p)=>s+p[1],0)/n,sl=pts.reduce((s,p)=>s+(p[0]-sx)*(p[1]-sy),0)/pts.reduce((s,p)=>s+(p[0]-sx)**2,0),ic=sy-sl*sx;
+const r2=1-pts.reduce((s,p)=>s+(p[1]-ic-sl*p[0])**2,0)/pts.reduce((s,p)=>s+(p[1]-sy)**2,0);
+add({id:'scatter',title:'Scatter plot with regression',sub:`Ad spend vs sales · slope ${sl.toFixed(2)} · R² ${r2.toFixed(2)}`,w:4,h:280,tags:['Scatter Plot','Regression Analysis','Data Brushing'],
+ use:'Relationship between two numeric variables.',avoid:'Reading correlation as cause.',design:'Points small with a surface ring; fit line in neutral ink. Box-select with the toolbar.',
+ option:t=>({tooltip:{},toolbox:{right:0,top:-6,feature:{brush:{type:['rect','clear']}}},brush:{xAxisIndex:0,outOfBrush:{colorAlpha:.15}},grid:{left:8,right:16,top:20,bottom:28,containLabel:true},xAxis:{name:'Spend',nameLocation:'middle',nameGap:24},yAxis:{name:'Sales'},series:[{type:'scatter',symbolSize:9,itemStyle:{borderColor:t.surface,borderWidth:1},data:pts},{name:'Fit',type:'line',showSymbol:false,color:t.ink2,data:[[5,+(ic+sl*5).toFixed(1)],[95,+(ic+sl*95).toFixed(1)]]}]})});
+add({id:'residuals',title:'Residuals of that regression',w:4,h:280,tags:['Regression Analysis'],
+ use:'Checking the model: residuals should look like noise.',avoid:'Trusting R² alone.',design:'Zero line is the reference.',
+ option:t=>({tooltip:{},xAxis:{},yAxis:{},series:[{name:'Residual',type:'scatter',symbolSize:8,data:pts.map(p=>[p[0],+(p[1]-ic-sl*p[0]).toFixed(1)]),markLine:{silent:true,symbol:'none',lineStyle:{color:t.ink2},label:{show:false},data:[{yAxis:0}]}}]})});
+add({id:'bubble',title:'Bubble chart: price, rating, units',w:6,h:320,tags:['Bubble Chart'],
+ use:'A third variable as area.',avoid:'Encoding value as radius; it exaggerates.',design:'Three categories maximum for scattered colours; translucent fills.',
+ option:t=>({legend:{left:0},tooltip:{formatter:p=>`${p.seriesName}: price $${p.value[0]}, rating ${p.value[1]}, ${p.value[2]} units`},xAxis:{name:'Price',scale:true},yAxis:{name:'Rating',min:2.5,max:5},series:['Phones','Laptops','Audio'].map((name,k)=>({name,type:'scatter',itemStyle:{opacity:.7,borderColor:t.surface,borderWidth:2},symbolSize:v=>Math.sqrt(v[2])*1.1,data:Array.from({length:10},()=>[int(100+k*200,400+k*250),+rnd(3,4.8).toFixed(1),int(100,1800)])}))})});
+const vars=['Spend','Visits','Sales','Churn','NPS','Price'],C=[[1,.82,.74,-.21,.18,.05],[.82,1,.69,-.15,.22,-.04],[.74,.69,1,-.42,.37,-.18],[-.21,-.15,-.42,1,-.66,.44],[.18,.22,.37,-.66,1,-.31],[.05,-.04,-.18,.44,-.31,1]];
+add({id:'corr',title:'Correlation matrix',w:6,h:320,tags:['Correlation Matrix','Heatmap'],
+ use:'Scanning all pairwise relationships.',avoid:'A one-hue scale; correlation has two directions.',design:'Diverging blue ↔ red with grey at zero.',
+ option:t=>({tooltip:{},grid:{left:8,right:60,top:8,bottom:8,containLabel:true},xAxis:{type:'category',data:vars},yAxis:{type:'category',data:vars,inverse:true},visualMap:{min:-1,max:1,orient:'vertical',right:0,top:'center',textStyle:{color:t.ink2},inRange:{color:[t.crit,t.mid,t.s[0]]}},series:[{type:'heatmap',itemStyle:{borderColor:t.surface,borderWidth:2},label:{show:true,color:t.ink},data:C.flatMap((r,y)=>r.map((v,x)=>[x,y,v]))}]})});
+add({id:'parallel',title:'Parallel coordinates: 6 attributes per car',w:12,h:300,tags:['Parallel Coordinates','Data Brushing','Interactive Legends'],
+ use:'Patterns across many variables. Drag on an axis to filter lines.',avoid:'Using it without brushing.',design:'Thin translucent lines; legend isolates a class.',
+ option:t=>({legend:{left:0},tooltip:{},parallelAxis:['Price $K','MPG','Power','Weight','0-60 s','Rating'].map((name,dim)=>({dim,name,axisLine:{lineStyle:{color:t.axis}},axisLabel:{color:t.ink2},nameTextStyle:{color:t.ink}})),parallel:{left:40,right:40,top:60,bottom:20},series:['Compact','SUV','Sport'].map((name,k)=>({name,type:'parallel',lineStyle:{width:1.5,opacity:.5},data:Array.from({length:25},()=>{const p=[24,38,70][k]+gauss(0,6);return [p,[38,26,20][k]+gauss(0,3),p*4+gauss(30,20),[2800,4300,3300][k]+gauss(0,200),[9,8,4.5][k]+gauss(0,.8),rnd(3,5)].map(v=>+v.toFixed(1));})}))})});
+</script></body></html>

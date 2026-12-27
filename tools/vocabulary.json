@@ -1,0 +1,145 @@
+[
+ {
+  "group": "Charts",
+  "terms": [
+   "Bar Chart",
+   "Column Chart",
+   "Line Chart",
+   "Area Chart",
+   "Stacked Chart",
+   "Grouped Chart",
+   "Pie Chart",
+   "Donut Chart",
+   "Scatter Plot",
+   "Bubble Chart",
+   "Histogram",
+   "Box Plot",
+   "Violin Plot",
+   "Heatmap",
+   "Waterfall Chart",
+   "Funnel Chart",
+   "Treemap",
+   "Sunburst",
+   "Sankey Diagram",
+   "Chord Diagram",
+   "Radar Chart",
+   "Bullet Chart",
+   "Gauge Chart",
+   "Candlestick Chart",
+   "Pareto Chart",
+   "Calendar Heatmap",
+   "Sparkline",
+   "Bump Chart",
+   "Slope Chart",
+   "Marimekko Chart"
+  ]
+ },
+ {
+  "group": "Maps",
+  "terms": [
+   "Choropleth Map",
+   "Geographic Heatmap",
+   "Bubble Map",
+   "Point Map",
+   "Cluster Map",
+   "Density Map",
+   "Hexbin Map",
+   "Flow Map",
+   "Route Map",
+   "Arc Map",
+   "Contour Map",
+   "Cartogram",
+   "3D Globe",
+   "Satellite Map",
+   "Terrain Map",
+   "Network Map",
+   "GPS Tracking Map"
+  ]
+ },
+ {
+  "group": "KPIs and Metrics",
+  "terms": [
+   "KPI Cards",
+   "Metric Cards",
+   "Scorecards",
+   "Executive Summary",
+   "Progress Indicators",
+   "Circular Progress",
+   "Radial Gauge",
+   "Target vs Actual",
+   "Variance Indicators",
+   "Delta Indicators",
+   "Trend Indicators",
+   "Ranking Cards",
+   "Comparison Cards"
+  ]
+ },
+ {
+  "group": "Advanced Analytics",
+  "terms": [
+   "Time-Series Analysis",
+   "Cohort Analysis",
+   "Retention Analysis",
+   "Funnel Analysis",
+   "Network Graph",
+   "Force-Directed Graph",
+   "Parallel Coordinates",
+   "Dendrogram",
+   "Decision Tree",
+   "Correlation Matrix",
+   "Anomaly Detection",
+   "Forecasting",
+   "Predictive Analytics",
+   "Statistical Distribution",
+   "Regression Analysis"
+  ]
+ },
+ {
+  "group": "Interactive Components",
+  "terms": [
+   "Cross-Filtering",
+   "Drill-Down",
+   "Drill-Through",
+   "Data Brushing",
+   "Dynamic Filtering",
+   "Date Range Picker",
+   "Interactive Legends",
+   "Hover Tooltips",
+   "Zoom and Pan",
+   "Chart Annotations",
+   "Threshold Lines",
+   "Linked Charts",
+   "Expandable Visualizations"
+  ]
+ },
+ {
+  "group": "Data Displays",
+  "terms": [
+   "Interactive Data Grid",
+   "Pivot Table",
+   "Heatmap Table",
+   "Hierarchical Table",
+   "Conditional Formatting",
+   "Expandable Rows",
+   "Frozen Columns",
+   "Summary Footer"
+  ]
+ },
+ {
+  "group": "Dashboard Design",
+  "terms": [
+   "Bento Grid",
+   "Modular Layout",
+   "Card-Based Layout",
+   "Responsive Dashboard",
+   "Dark Mode",
+   "Light Mode",
+   "Glassmorphism",
+   "Visual Hierarchy",
+   "Information Architecture",
+   "Real-Time Monitoring",
+   "Micro Interactions",
+   "Skeleton Loading"
+  ]
+ }
+]

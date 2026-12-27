@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/style.css"></head><body><script src="../vendor/echarts.min.js"></script><script src="../assets/core.js"></script><script>
+const {months,series,fmt}=DB;
+const {filters,grid}=DB.init({id:'01-executive',title:'Executive overview',sub:'Bento grid: one hero number, then supporting evidence. Read top-left to bottom-right.'});
+filters.innerHTML='<span class="muted">Region</span>';
+let region=1;const cards=[];
+[['All',1],['North',.34],['South',.28],['West',.38]].forEach(([n,k],i)=>{const b=DB.el('button',null,n);b.setAttribute('aria-pressed',i===0);b.onclick=()=>{region=k;filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cards.forEach(c=>c.redraw());};filters.append(b);});
+const rev=series(12,310,14,12),plan=months.map((_,i)=>320+i*13),R=v=>'$'+fmt(Math.round(v*region*1000));
+const add=s=>cards.push(DB.card(s));
+
+add({id:'hero',title:'Revenue, year to date',w:6,h:150,tags:['KPI Cards','Executive Summary','Delta Indicators','Trend Indicators','Sparkline','Bento Grid','Visual Hierarchy'],
+ use:'The single number the reader came for.',avoid:'More than one hero per screen.',design:'Largest type on the page, top-left, twice the width of other tiles.',
+ render:(el,t)=>{const sum=rev.reduce((a,b)=>a+b);el.innerHTML=`<div class="hero">${R(sum)}</div><div class="up">▲ 14.2% <span class="muted">vs last year</span></div><p style="margin:8px 0">Ahead of plan in 10 of 12 months. Services drive most of the growth; churn is the one metric moving the wrong way.</p>${DB.sparkline(rev,t.s[0],600,44)}`;}});
+[['orders','Orders',18420,8.1,true],['aov','Average order value',212,3.4,true],['churn','Churn rate','4.8%',0.6,false]].forEach(([id,title,v,d,good],i)=>add({id,title,w:2,h:150,tags:['Metric Cards','Delta Indicators','Sparkline','Card-Based Layout'],
+ use:'A current value plus its direction.',avoid:'Arrows without saying what they compare to.',design:'Arrow color means good or bad, not up or down: rising churn is red.',
+ render:(el,t)=>DB.kpi(el,{value:typeof v==='number'?fmt(Math.round(v*(i===0?region:1))):v,delta:d,good,spark:series(12,50,good?1:.5,3)},t)}));
+
+add({id:'target',title:'Revenue vs target',sub:'Monthly, $K',w:8,h:260,tags:['Line Chart','Target vs Actual','Hover Tooltips','Threshold Lines','Chart Annotations'],
+ use:'Trend over time against a plan.',avoid:'Two y-axes. Both series here share one scale.',design:'Actual is solid and coloured; plan is grey and dashed so it recedes.',
+ option:t=>({legend:{left:0},tooltip:{trigger:'axis'},xAxis:{type:'category',data:months},yAxis:{},series:[
+  {name:'Actual',type:'line',data:rev.map(v=>Math.round(v*region)),areaStyle:{opacity:.1},markPoint:{symbol:'pin',symbolSize:44,label:{color:'#fff',fontSize:10},data:[{type:'max',name:'Peak'}]}},
+  {name:'Target',type:'line',data:plan.map(v=>Math.round(v*region)),showSymbol:false,color:t.ink2,lineStyle:{type:'dashed',width:1.5}}]})});
+add({id:'mix',title:'Revenue mix',sub:'Share of total',w:4,h:260,tags:['Donut Chart','Interactive Legends'],
+ use:'Part-to-whole with 6 slices or fewer.',avoid:'Comparing close values. Use bars for that.',design:'Total sits in the hole; 2px surface gap separates slices.',
+ option:t=>({legend:{bottom:0},tooltip:{},title:{text:R(rev.reduce((a,b)=>a+b)),subtext:'total',left:'center',top:'33%',textStyle:{color:t.ink,fontSize:18}},
+  series:[{type:'pie',radius:['52%','74%'],center:['50%','44%'],itemStyle:{borderColor:t.surface,borderWidth:2},label:{show:false},data:[{name:'Services',value:44},{name:'Licences',value:31},{name:'Hardware',value:17},{name:'Other',value:8}]}]})});
+
+add({id:'bullet',title:'Department scorecard',sub:'Actual bar, target tick, shaded bands = poor / ok / good',w:6,h:240,tags:['Bullet Chart','Scorecards','Target vs Actual'],
+ use:'Many actual-vs-target pairs in little space.',avoid:'A row of dials saying the same thing.',design:'Bands are greys so only the actual carries colour.',
+ option:t=>{const d=['Sales','Marketing','Support','Product','Finance'],a=[82,67,91,58,76],g=[75,80,85,70,72];return {tooltip:{},xAxis:{max:100},yAxis:{type:'category',data:d,inverse:true},series:[
+  ...[[50,.28],[25,.18],[25,.08]].map(([w,o])=>({type:'bar',stack:'band',silent:true,barWidth:22,itemStyle:{color:t.ink2,opacity:o},data:d.map(()=>w)})),
+  {name:'Actual',type:'bar',barWidth:8,barGap:'-68%',data:a,itemStyle:{color:t.s[0]},z:3},
+  {name:'Target',type:'scatter',symbol:'rect',symbolSize:[3,20],data:g,itemStyle:{color:t.ink},z:4}]};}});
+add({id:'variance',title:'Variance to budget',sub:'$K above or below, by cost line',w:6,h:240,tags:['Bar Chart','Variance Indicators'],
+ use:'Showing over and under around zero.',avoid:'Rainbow colours; direction is the only message.',design:'Diverging pair: blue under budget, red over. Sorted by size.',
+ option:t=>({tooltip:{},xAxis:{min:-45,max:45},yAxis:{type:'category',data:['Travel','Cloud','Payroll','Events','Tools','Rent']},series:[{type:'bar',label:{show:true,position:'right',color:t.ink},data:[34,21,8,-6,-17,-29].map(v=>({value:v,itemStyle:{color:v>0?t.crit:t.s[0],borderRadius:v>0?[0,4,4,0]:[4,0,0,4]},label:{position:v>0?'right':'left'}}))}]})});
+add({id:'compare',title:'This quarter vs last',w:12,h:90,tags:['Comparison Cards','Progress Indicators','Modular Layout'],
+ use:'Before and after for a few headline measures.',avoid:'Making the reader subtract.',design:'Equal-width tiles, same internal order: name, now, before, progress.',
+ render:el=>{el.innerHTML='<div class="bar" style="gap:24px">'+[['New customers',1284,1102],['Deals won',342,366],['Tickets closed',5210,4480],['NPS',52,47]].map(([n,a,b])=>`<div style="flex:1;min-width:160px"><div class="muted small">${n}</div><div style="font-size:22px;font-weight:600">${fmt(a)} <span class="small ${a>b?'up':'down'}">${a>b?'▲':'▼'}${Math.abs((a-b)/b*100).toFixed(0)}%</span></div><div class="small muted">was ${fmt(b)}</div><div class="meter"><i style="width:${Math.min(100,a/b*80)}%"></i></div></div>`).join('')+'</div>';}});
+</script></body></html>
