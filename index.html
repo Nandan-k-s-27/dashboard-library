@@ -1,13 +1,44 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard library</title><link rel="stylesheet" href="assets/style.css"><style>.g{grid-column:span 3}.g:hover{border-color:var(--s1)}a.g{color:var(--ink)}@media(max-width:1100px){.g{grid-column:span 6}}@media(max-width:600px){.g{grid-column:1/-1}}.term{display:flex;gap:8px;padding:4px 0;border-bottom:1px solid var(--grid)}.term b{min-width:190px;font-weight:500}</style></head><body><div class="wrap">
-<header><div><h1>Dashboard library</h1><div class="muted">Pick a dashboard, or search for a chart, map or pattern. All data is sample data.</div></div><button id="th">Light / Dark</button></header>
-<main class="grid" id="pages"></main>
-<header style="margin-top:32px"><div><h1>Find a visualization</h1><div class="muted" id="count"></div></div><input id="q" placeholder="Search: sankey, map, funnel…" style="min-width:280px"></header>
-<div class="grid" id="terms"></div></div>
-<script src="assets/catalog.js"></script><script>
-const d=document.documentElement;d.dataset.theme=localStorage.getItem('db-theme')||'light';
-th.onclick=()=>{d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';localStorage.setItem('db-theme',d.dataset.theme);};
-const P=[['01-executive','Executive overview','Bento, KPIs, bullet, donut'],['02-sales','Sales performance','Bars, waterfall, Pareto, Marimekko'],['03-markets','Markets & forecasting','Candlestick, forecast, anomalies'],['04-customer','Customer journey','Sankey, cohort, chord, radar'],['05-statistics','Statistics lab','Box, violin, regression, parallel'],['06-hierarchy','Hierarchy & networks','Treemap, sunburst, trees, graphs'],['07-geo','World geo intelligence','11 map types and a globe'],['08-logistics','Logistics & terrain','Routes, GPS, satellite, contour'],['09-operations','Real-time operations','Gauges, live lines, calendar'],['10-datagrid','Data grid workbench','Grid, pivot, frozen columns'],['11-design','Design system','Color, spacing, layout, chooser'],['12-finance','Finance & cash flow','P&L table, cash bridge, runway'],['13-marketing','Marketing performance','Funnel, spend mix, CAC vs LTV'],['14-product','Product & SaaS metrics','MRR movement, retention, adoption'],['15-people','People & HR','Headcount, attrition, hiring pipeline'],['16-support','Customer support','Backlog, SLA, response times'],['17-inventory','Inventory & supply chain','Reorder points, ABC, suppliers'],['18-projects','Project portfolio','Gantt, burndown, risk matrix'],['19-reliability','Service reliability','Uptime, incidents, error budgets']];
-pages.innerHTML=P.map(([f,t,s],i)=>`<a class="card g" href="dashboards/${f}.html"><span class="muted small">${String(i+1).padStart(2,'0')}</span><h2>${t}</h2><span class="muted small">${s}</span></a>`).join('');
-function list(){const s=q.value.trim().toLowerCase();let n=0;terms.innerHTML=VOCAB.map(g=>{const items=g.terms.filter(t=>(t+' '+g.group).toLowerCase().includes(s));n+=items.length;return items.length?`<section class="card" style="--w:6"><h2 style="margin-bottom:8px">${g.group}</h2>${items.map(t=>`<div class="term"><b>${t}</b><span class="small">${CATALOG.filter(c=>c.tags.includes(t)).slice(0,3).map(c=>`<a href="dashboards/${c.page}#${c.id}">${c.title.split(':')[0]} (${c.page.slice(0,2)})</a>`).join(' · ')||'<span class="muted">none</span>'}</span></div>`).join('')}</section>`:'';}).join('');count.textContent=n+' terms';}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard library</title><link rel="stylesheet" href="assets/style.css"><style>
+.home{max-width:1280px;margin:0 auto}
+.intro{padding:var(--sp6) 0 var(--sp4)}
+.intro h1{font-size:34px}
+.intro p{color:var(--ink2);max-width:62ch;margin-top:var(--sp2)}
+.searchbar{position:sticky;top:0;background:var(--page);padding:var(--sp3) 0;z-index:5;display:flex;gap:var(--sp2)}
+.searchbar input{flex:1;font-size:16px;padding:12px 16px;border-radius:10px}
+.group{margin-top:var(--sp5)}
+.group h2{margin-bottom:var(--sp3);font-size:15px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--gap)}
+.shot{color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color .15s}
+.shot:hover,.shot:focus-visible{border-color:var(--link)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--border)}
+:root[data-theme=dark] .shot img{filter:brightness(.82)}
+.shot div{padding:var(--sp3) var(--sp4)}
+.shot b{display:block;font-weight:600}
+.terms{margin-top:var(--sp6);columns:2 420px;column-gap:var(--sp5)}
+.term{display:flex;gap:var(--sp3);padding:6px 0;border-bottom:1px solid var(--border);break-inside:avoid}
+.term b{flex:0 0 180px;font-weight:500}
+</style></head><body><div class="home">
+<header class="intro"><div><h1>Dashboard library</h1><p>Working dashboard pages to copy from. Open one, or search for a chart, a map or a pattern. All data is sample data.</p></div><button id="th" type="button">Light or dark</button></header>
+<div class="searchbar"><input id="q" type="search" aria-label="Search" placeholder="Search: funnel, retention, Gantt, choropleth" autofocus></div>
+<main id="pages"></main>
+<section id="index"><h2 style="margin-top:var(--sp6)">Chart and pattern index</h2><div class="terms" id="terms"></div></section>
+<p class="muted" id="none" hidden>Nothing matches. Try a chart type such as funnel or map.</p>
+</div>
+<script src="assets/core.js"></script><script src="assets/catalog.js"></script><script>
+document.documentElement.dataset.theme=DB.store.get()||'light';
+th.onclick=DB.toggleTheme;
+const groups=[...new Set(DB.PAGES.map(p=>p[2]))];
+const cards=window.CATALOG||[],vocab=window.VOCAB||[],e=DB.esc;
+const tagsOf=id=>cards.filter(c=>c.page===id+'.html').flatMap(c=>[c.title,...c.tags]).join(' ');
+function list(){
+ const words=q.value.trim().toLowerCase().split(/\s+/),has=s=>words.every(w=>s.toLowerCase().includes(w));
+ let found=0;
+ pages.innerHTML=groups.map(g=>{const items=DB.PAGES.filter(p=>p[2]===g&&has([p[1],p[3],g,tagsOf(p[0])].join(' ')));found+=items.length;
+  return items.length?`<section class="group"><h2>${e(g)}</h2><div class="shots">${items.map(([id,t,,s])=>`<a class="shot" href="dashboards/${id}.html"><img src="assets/previews/${id}.png" alt="" loading="lazy" width="600" height="375"><div><b>${e(t)}</b><span class="muted small">${e(s)}</span></div></a>`).join('')}</div></section>`:'';}).join('');
+ let n=0;
+ terms.innerHTML=vocab.flatMap(g=>g.terms.filter(t=>has(t+' '+g.group))).map(t=>{n++;return `<div class="term"><b>${e(t)}</b><span class="small">${cards.filter(c=>c.tags.includes(t)).slice(0,3).map(c=>`<a href="dashboards/${e(c.page)}#${e(c.id)}">${e(c.title.split(':')[0])}</a>`).join(', ')}</span></div>`;}).join('');
+ index.hidden=!n;none.hidden=!!(n||found);
+}
 q.oninput=list;list();
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.stopImmediatePropagation();e.preventDefault();q.focus();}},true);
 </script></body></html>

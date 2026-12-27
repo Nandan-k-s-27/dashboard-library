@@ -1,19 +1,20 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/style.css"></head><body><script src="../vendor/echarts.min.js"></script><script src="../assets/core.js"></script><script>
 const {int,gauss,rnd}=DB;
-const {filters,grid}=DB.init({id:'03-markets',title:'Markets & forecasting',sub:'Time-series family, dark by default. Use the range buttons, scroll to zoom, drag to pan.',theme:'dark'});
+const {filters}=DB.init({id:'03-markets',title:'Markets & forecasting',sub:'Time-series family, dark by default. Use the range buttons, scroll to zoom, drag to pan.',theme:'dark'});
 const N=180,start=Date.UTC(2026,5,1),dates=Array.from({length:N},(_,i)=>new Date(start+i*864e5).toISOString().slice(0,10));
 let p=100;const ohlc=dates.map(()=>{const o=p,c=+(o+gauss(.15,2)).toFixed(2);p=c;return [+o.toFixed(2),c,+(Math.min(o,c)-rnd(0,2)).toFixed(2),+(Math.max(o,c)+rnd(0,2)).toFixed(2)];});
 const close=ohlc.map(r=>r[1]),vol=ohlc.map(()=>int(200,900));
 let range=90;const all=[];
-filters.innerHTML='<span class="muted">Range</span>';
-[30,90,180].forEach(n=>{const b=DB.el('button',null,n+'D');b.setAttribute('aria-pressed',n===range);b.onclick=()=>{range=n;filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));all.forEach(c=>c.redraw());};filters.append(b);});
-const from=document.createElement('input');from.type='date';from.min=dates[0];from.max=dates[N-1];from.title='Start date';from.onchange=()=>{const i=dates.indexOf(from.value);if(i>=0){range=N-i;all.forEach(c=>c.redraw());}};filters.append(from);
+DB.range(filters,'Range',[30,90,180].map(n=>[n+'D',n]),range,n=>{range=n;from.value='';all.forEach(c=>c.redraw());});
+const from=document.createElement('input');from.type='date';from.min=dates[0];from.max=dates[N-1];from.title='Start date';from.onchange=()=>{const i=dates.indexOf(from.value);if(i>=0){range=N-i;filters.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed','false'));all.forEach(c=>c.redraw());}};filters.append(from);
 const cut=a=>a.slice(-range),zoom=[{type:'inside'}];
+// price and volume are connected, so zoom and hover move together
+const link=c=>{c.group='price';echarts.connect('price');};
 const add=s=>all.push(DB.card(s));
 
 add({id:'candles',title:'Price (candlestick) with 20-day average',w:12,h:340,tags:['Candlestick Chart','Date Range Picker','Zoom and Pan','Data Brushing','Dynamic Filtering'],
  use:'Open, high, low, close per period.',avoid:'Audiences who only need the closing trend.',design:'Up blue, down orange: safe for red-green colour blindness.',
- option:t=>({legend:{left:0},tooltip:{trigger:'axis',axisPointer:{type:'cross'}},toolbox:{right:0,top:-4,feature:{brush:{type:['lineX','clear']}},iconStyle:{borderColor:t.ink2}},brush:{xAxisIndex:0},
+ option:(t,inst)=>(link(inst),{legend:{left:0},tooltip:{trigger:'axis',axisPointer:{type:'cross'}},toolbox:{right:0,top:-4,feature:{brush:{type:['lineX','clear']}},iconStyle:{borderColor:t.ink2}},brush:{xAxisIndex:0},
   dataZoom:[{type:'inside'},{type:'slider',height:18,bottom:4}],grid:{left:8,right:16,top:36,bottom:32,containLabel:true},xAxis:{type:'category',data:cut(dates)},yAxis:{scale:true},
   series:[{name:'Price',type:'candlestick',data:cut(ohlc),itemStyle:{color:t.s[0],color0:t.s[1],borderColor:t.s[0],borderColor0:t.s[1]}},
    {name:'MA20',type:'line',showSymbol:false,color:t.ink2,data:cut(close.map((_,i)=>{const w=close.slice(Math.max(0,i-19),i+1);return +(w.reduce((a,b)=>a+b)/w.length).toFixed(2);}))}]})});
@@ -21,13 +22,15 @@ add({id:'candles',title:'Price (candlestick) with 20-day average',w:12,h:340,tag
 // Holt linear smoothing: a small, honest forecast with a widening interval
 function holt(y,h,a=.3,b=.1){let l=y[0],tr=y[1]-y[0],res=[];for(let i=1;i<y.length;i++){const f=l+tr;res.push(y[i]-f);const nl=a*y[i]+(1-a)*f;tr=b*(nl-l)+(1-b)*tr;l=nl;}
  const sd=Math.sqrt(res.reduce((s,r)=>s+r*r,0)/res.length);return Array.from({length:h},(_,k)=>{const f=l+(k+1)*tr,e=1.96*sd*Math.sqrt(k+1);return [f,f-e,f+e].map(v=>+v.toFixed(2));});}
+const ahead=holt(close,30),later=Array.from({length:30},(_,i)=>new Date(start+(N+i)*864e5).toISOString().slice(0,10));
 add({id:'forecast',title:'Forecast: next 30 days',sub:'Holt trend smoothing with approximate 95% interval',w:8,h:300,tags:['Forecasting','Predictive Analytics','Time-Series Analysis','Area Chart','Chart Annotations'],
  use:'Projecting a trend while showing uncertainty.',avoid:'A forecast line with no interval.',design:'History solid, forecast dashed, interval a light wash of the same hue.',
- option:t=>{const hist=cut(close),f=holt(close,30),x=[...cut(dates),...Array.from({length:30},(_,i)=>new Date(start+(N+i)*864e5).toISOString().slice(0,10))],pad=Array(hist.length-1).fill(null),last=hist.at(-1);
+ table:()=>({head:['Date','Actual','Forecast','Low','High'],rows:[...cut(dates).map((d,i)=>[d,cut(close)[i],'','','']),...ahead.map(([v,lo,hi],i)=>[later[i],'',v,lo,hi])]}),
+ option:t=>{const hist=cut(close),f=ahead,x=[...cut(dates),...later],pad=Array(hist.length-1).fill(null),last=hist.at(-1);
   return {tooltip:{trigger:'axis'},xAxis:{type:'category',data:x,boundaryGap:false},yAxis:{scale:true},series:[
-   {name:'Low',type:'line',stack:'ci',showSymbol:false,lineStyle:{width:0},data:[...pad,last,...f.map(r=>r[1])]},
-   {name:'Interval width',type:'line',stack:'ci',showSymbol:false,lineStyle:{width:0},areaStyle:{color:t.s[0],opacity:.18},data:[...pad,0,...f.map(r=>+(r[2]-r[1]).toFixed(2))]},
-   {name:'Actual',type:'line',showSymbol:false,data:hist,markArea:{silent:true,itemStyle:{color:t.wash},label:{color:t.ink2},data:[[{name:'Forecast',xAxis:x[hist.length-1]},{xAxis:x.at(-1)}]]}},
+   {name:'Low',type:'line',stack:'ci',silent:true,showSymbol:false,lineStyle:{width:0},data:[...pad,last,...f.map(r=>r[1])]},
+   {name:'Interval width',type:'line',stack:'ci',silent:true,showSymbol:false,lineStyle:{width:0},areaStyle:{color:t.s[0],opacity:.18},data:[...pad,0,...f.map(r=>+(r[2]-r[1]).toFixed(2))]},
+   {name:'Actual',type:'line',showSymbol:false,color:t.s[0],data:hist,markArea:{silent:true,itemStyle:{color:t.wash},label:{color:t.ink2},data:[[{name:'Forecast',xAxis:x[hist.length-1]},{xAxis:x.at(-1)}]]}},
    {name:'Forecast',type:'line',showSymbol:false,color:t.s[0],lineStyle:{type:'dashed'},data:[...pad,last,...f.map(r=>r[0])]}]};}});
 add({id:'anomaly',title:'Anomaly detection',sub:'Daily change beyond ±2 standard deviations',w:4,h:300,tags:['Anomaly Detection','Threshold Lines'],
  use:'Flagging values outside the normal band.',avoid:'Flagging so many points that none stand out.',design:'Normal points grey, anomalies red and larger, limits dashed.',
@@ -36,7 +39,7 @@ add({id:'anomaly',title:'Anomaly detection',sub:'Daily change beyond ±2 standar
 add({id:'area',title:'Stacked area: assets under management',w:8,h:260,tags:['Area Chart','Stacked Chart','Zoom and Pan'],
  use:'How a total and its parts evolve.',avoid:'Series that cross often.',design:'Surface-coloured seams between bands; largest series on the baseline.',
  option:t=>({legend:{left:0},tooltip:{trigger:'axis'},dataZoom:zoom,xAxis:{type:'category',data:cut(dates),boundaryGap:false},yAxis:{},series:['Equity','Bonds','Cash'].map((n,k)=>({name:n,type:'line',stack:'a',showSymbol:false,areaStyle:{color:t.s[k],opacity:.75},lineStyle:{color:t.surface},data:cut(close.map((c,i)=>+(c*[1,.6,.25][k]+Math.sin(i/(9+k*4))*5).toFixed(1)))}))})});
-add({id:'volume',title:'Volume',w:4,h:260,tags:['Column Chart','Linked Charts'],
+add({id:'volume',title:'Volume',sub:'Zoom is shared with the price chart',w:4,h:260,tags:['Column Chart','Linked Charts'],
  use:'Activity behind a price move.',avoid:'Overlaying it on the price with a second axis.',design:'Separate panel, same date range: two measures, two charts.',
- option:()=>({tooltip:{trigger:'axis'},xAxis:{type:'category',data:cut(dates)},yAxis:{},series:[{type:'bar',name:'Volume',data:cut(vol)}]})});
+ option:(t,inst)=>(link(inst),{tooltip:{trigger:'axis'},dataZoom:zoom,xAxis:{type:'category',data:cut(dates)},yAxis:{},series:[{type:'bar',name:'Volume',data:cut(vol)}]})});
 </script></body></html>

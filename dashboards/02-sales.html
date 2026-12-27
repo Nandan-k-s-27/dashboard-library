@@ -1,13 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/style.css"></head><body><script src="../vendor/echarts.min.js"></script><script src="../assets/core.js"></script><script>
-const {months,int,fmt}=DB;
-const {filters,grid}=DB.init({id:'02-sales',title:'Sales performance',sub:'Comparison chart family. Click a region bar to cross-filter the page.'});
+const {months,int}=DB;
+const ink=h=>{const [r,g,b]=h.match(/\w\w/g).map(x=>{const c=parseInt(x,16)/255;return c<=.04?c/12.92:((c+.055)/1.055)**2.4;});return .2126*r+.7152*g+.0722*b>.187?'#0b0b0b':'#fff';};
+const {filters,grid}=DB.init({id:'02-sales',title:'Sales performance',sub:'Comparison chart family. Click a region bar to filter the region, product and monthly charts.'});
 const regions=['North','South','East','West'],products=['Laptops','Phones','Tablets','Audio'];
 const data=regions.map(()=>products.map(()=>months.map(()=>int(20,90))));
-let pick=null;const linked=[];
+let pick=null,drill=null;const linked=[];
 const sum=a=>a.reduce((x,y)=>x+y,0),rs=()=>pick==null?[0,1,2,3]:[pick];
 const byProd=(p,m)=>sum(rs().map(r=>m==null?sum(data[r][p]):data[r][p][m]));
-const clear=DB.el('button',null,'Filter: all regions');clear.onclick=()=>set(null);filters.append(clear);
-function set(r){pick=r;clear.textContent='Filter: '+(r==null?'all regions':regions[r]+' ✕');linked.forEach(c=>c.redraw());}
+DB.range(filters,'Region',[['All',null],...regions.map((n,i)=>[n,i])],null,r=>set(r));
+function set(r){pick=r;filters.querySelectorAll('.seg button').forEach((b,i)=>b.setAttribute('aria-pressed',i===(r==null?0:r+1)));linked.forEach(c=>c.redraw());}
 const add=(s,l)=>{const c=DB.card(s);if(l)linked.push(c);return c;};
 
 add({id:'region',title:'Sales by region',sub:'Click a bar to filter',w:4,h:250,tags:['Column Chart','Cross-Filtering','Linked Charts'],
@@ -17,30 +18,36 @@ add({id:'region',title:'Sales by region',sub:'Click a bar to filter',w:4,h:250,t
 add({id:'grouped',title:'Grouped: product by half-year',w:4,h:250,tags:['Grouped Chart','Interactive Legends'],
  use:'Comparing 2 or 3 series within each category.',avoid:'More than 3 bars per group.',design:'2px gap between neighbours; legend top-left.',
  option:()=>({legend:{left:0},tooltip:{trigger:'axis'},xAxis:{type:'category',data:products},yAxis:{},series:[0,6].map((s,i)=>({name:'H'+(i+1),type:'bar',barGap:'10%',itemStyle:{borderRadius:[4,4,0,0]},data:products.map((_,p)=>sum(months.slice(s,s+6).map((_,m)=>byProd(p,s+m))))}))})},1);
+const leaders=[['Asha R.',98,2],['Liam K.',91,0],['Mei T.',84,-1],['Omar S.',72,1],['Ines P.',66,-2]];
 add({id:'ranking',title:'Top sellers',sub:'Ranking with change in position',w:4,h:250,tags:['Ranking Cards'],
  use:'Named leaders, where exact order matters.',avoid:'Ranking more than about 10.',design:'Rank, name, inline meter, value: the eye scans one column at a time.',
- render:el=>{el.innerHTML=[['Asha R.',98,2],['Liam K.',91,0],['Mei T.',84,-1],['Omar S.',72,1],['Ines P.',66,-2]].map(([n,v,d],i)=>`<div class="bar" style="flex-wrap:nowrap;margin-bottom:12px"><b style="width:20px">${i+1}</b><span style="width:70px">${n}</span><div class="meter" style="flex:1"><i style="width:${v}%"></i></div><span style="width:44px">$${v}K</span><span class="small ${d>0?'up':d<0?'down':'muted'}" style="width:28px">${d>0?'▲'+d:d<0?'▼'+-d:'–'}</span></div>`).join('');}});
+ render:el=>{el.innerHTML=leaders.map(([n,v,d],i)=>`<div class="bar" style="flex-wrap:nowrap;margin-bottom:12px"><b style="width:20px">${i+1}</b><span style="width:70px">${DB.esc(n)}</span><div class="meter" style="flex:1"><i style="width:${v}%"></i></div><span style="width:44px">$${v}K</span><span class="small ${d>0?'up':d<0?'down':'muted'}" style="width:28px">${d>0?'▲'+d:d<0?'▼'+-d:'–'}</span></div>`).join('');}});
 
-add({id:'stacked',title:'Stacked columns: monthly composition',w:8,h:280,tags:['Stacked Chart','Stacked Area','Drill-Down','Drill-Through'],
+const stacked=add({id:'stacked',title:'Stacked columns: monthly composition',w:8,h:280,tags:['Stacked Chart','Drill-Down'],
  use:'Total and its composition over time.',avoid:'Comparing middle segments precisely; their baseline floats.',design:'2px surface gap between segments. Click a segment to drill into that month by region.',
- option:t=>({legend:{left:0},tooltip:{trigger:'axis'},xAxis:{type:'category',data:months},yAxis:{},series:products.map((n,p)=>({name:n,type:'bar',stack:'a',itemStyle:{borderColor:t.surface,borderWidth:1},data:months.map((_,m)=>byProd(p,m))}))}),
- after:(c,t)=>{let drilled=false;c.getZr().on('click',ev=>{
-  if(drilled){setTimeout(()=>linked[2].redraw());return;}
+ option:t=>{
+  if(drill){const {p,m}=drill;return {tooltip:{trigger:'axis'},title:{text:`${products[p]} · ${months[m]} by region (click to go back)`,textStyle:{color:t.ink,fontSize:12},right:0},legend:{show:false},xAxis:{type:'category',data:rs().map(r=>regions[r])},yAxis:{},series:[{name:products[p],type:'bar',color:t.s[p],data:rs().map(r=>data[r][p][m])}]};}
+  return {legend:{left:0},tooltip:{trigger:'axis'},xAxis:{type:'category',data:months},yAxis:{},series:products.map((n,p)=>({name:n,type:'bar',stack:'a',itemStyle:{borderColor:t.surface,borderWidth:1},data:months.map((_,m)=>byProd(p,m))}))};},
+ after:c=>{c.getZr().on('click',ev=>{
+  if(drill){drill=null;setTimeout(()=>stacked.redraw());return;}
   const pt=[ev.offsetX,ev.offsetY];if(!c.containPixel('grid',pt))return;
-  const m=c.convertFromPixel({seriesIndex:0},pt)[0],v=c.convertFromPixel({yAxisIndex:0},ev.offsetY);let top=0;
-  const p=products.findIndex((_,i)=>(top+=byProd(i,m))>=v);if(p<0)return;drilled=true;
-  setTimeout(()=>{c.dispatchAction({type:'hideTip'});c.setOption({title:{text:`${products[p]} · ${months[m]} by region (click to go back)`,textStyle:{color:t.ink,fontSize:12},right:0},legend:{show:false},xAxis:{data:regions},series:[{name:products[p],type:'bar',color:t.s[p],data:regions.map((_,r)=>data[r][p][m])}]},{replaceMerge:['series']});});});}},1);
+  const m=c.convertFromPixel({xAxisIndex:0},ev.offsetX),v=c.convertFromPixel({yAxisIndex:0},ev.offsetY),shown=c.getOption().legend[0].selected||{};let top=0;
+  // products hidden in the legend are not part of the stack that was clicked
+  const p=products.findIndex((n,i)=>shown[n]!==false&&(top+=byProd(i,m))>=v);if(p<0)return;
+  drill={p,m};setTimeout(()=>{c.dispatchAction({type:'hideTip'});stacked.redraw();});});}},1);
+const steps=[['Revenue',900,'t'],['COGS',-340],['Salaries',-210],['Marketing',-95],['Other inc.',60],['Profit',315,'t']];
 add({id:'waterfall',title:'Profit bridge',sub:'How revenue becomes profit, $K',w:4,h:280,tags:['Waterfall Chart'],
  use:'Explaining how a start value turns into an end value.',avoid:'More than about 8 steps.',design:'Gains blue, losses red, totals grey.',
- option:t=>{const steps=[['Revenue',900,'t'],['COGS',-340],['Salaries',-210],['Marketing',-95],['Other inc.',60],['Profit',315,'t']];let run=0;const basev=[],vals=[];steps.forEach(([,v,k])=>{if(k){basev.push(0);vals.push({value:v,itemStyle:{color:t.ink2}});run=v;}else{basev.push(v<0?run+v:run);vals.push({value:Math.abs(v),itemStyle:{color:v<0?t.crit:t.s[0]}});run+=v;}});
+ table:()=>({head:['Step','$K'],rows:steps.map(([n,v])=>[n,v])}),
+ option:t=>{let run=0;const basev=[],vals=[];steps.forEach(([,v,k])=>{if(k){basev.push(0);vals.push({value:v,itemStyle:{color:t.ink2}});run=v;}else{basev.push(v<0?run+v:run);vals.push({value:Math.abs(v),itemStyle:{color:v<0?t.crit:t.s[0]}});run+=v;}});
   return {tooltip:{},xAxis:{type:'category',data:steps.map(s=>s[0]),axisLabel:{interval:0,rotate:30}},yAxis:{},series:[{type:'bar',stack:'w',silent:true,itemStyle:{color:'transparent'},data:basev},{type:'bar',stack:'w',label:{show:true,position:'top',color:t.ink},data:vals}]};}});
 
 add({id:'pareto',title:'Pareto: complaint causes',sub:'Cumulative share labelled on each bar; dashed line marks the 80% cut',w:6,h:280,tags:['Pareto Chart','Threshold Lines'],
  use:'Finding the few causes behind most of the problem.',avoid:'The classic second y-axis. Both are expressed here in percent.',design:'Bars and cumulative line share one 0 to 100 scale.',
- option:t=>{const n=['Late delivery','Damaged','Wrong item','Billing','App bug','Other'],v=[42,23,15,9,7,4];let c=0;const cum=v.map(x=>c+=x);return {tooltip:{trigger:'axis'},grid:{left:8,right:40,top:28,bottom:8,containLabel:true},xAxis:{type:'category',data:n,axisLabel:{interval:0,width:70,overflow:'break'}},yAxis:{max:100,axisLabel:{formatter:'{value}%'}},series:[{name:'Share',type:'bar',data:v,markLine:{silent:true,symbol:'none',lineStyle:{color:t.ink2,type:'dashed'},label:{formatter:'80%',color:t.ink2},data:[{yAxis:80}]}},{name:'Cumulative',type:'line',data:cum,label:{show:true,color:t.ink,formatter:'{c}%'}}]};}});
+ option:(t,chart)=>{const narrow=chart.getWidth()<420,n=['Late delivery','Damaged','Wrong item','Billing','App bug','Other'],v=[42,23,15,9,7,4];let c=0;const cum=v.map(x=>c+=x);return {tooltip:{trigger:'axis'},grid:{left:8,right:40,top:28,bottom:24,containLabel:true},xAxis:{type:'category',data:n,axisLabel:narrow?{interval:0,rotate:40}:{interval:0,width:70,overflow:'break'}},yAxis:{max:100,axisLabel:{formatter:'{value}%'}},series:[{name:'Share',type:'bar',data:v,markLine:{silent:true,symbol:'none',lineStyle:{color:t.ink2,type:'dashed'},label:{formatter:'80%',color:t.ink2},data:[{yAxis:80}]}},{name:'Cumulative',type:'line',data:cum,label:{show:true,color:t.ink,formatter:'{c}%'}}]};}});
 add({id:'funnel',title:'Sales pipeline',w:3,h:280,tags:['Funnel Chart'],
- use:'Drop-off through ordered stages.',avoid:'Stages that are not sequential.',design:'One hue, darker = later stage (ordinal ramp).',
- option:t=>({tooltip:{},series:[{type:'funnel',top:4,bottom:4,left:0,right:0,gap:2,minSize:'55%',label:{position:'inside',color:'#fff',formatter:'{b} {c}'},data:[['Leads',1000],['Qualified',620],['Proposal',380],['Negotiation',210],['Won',130]].map(([name,value],i)=>({name,value,itemStyle:{color:['#519ced','#338ced','#2370cd','#1757ac','#0e3d7e'][i]}}))}]})});
+ use:'Drop-off through ordered stages.',avoid:'Stages that are not sequential.',design:'One hue, stronger = later stage (ordinal ramp).',
+ option:t=>({tooltip:{},series:[{type:'funnel',top:4,bottom:4,left:0,right:0,gap:2,minSize:'55%',label:{position:'inside',formatter:'{b} {c}'},data:[['Leads',1000],['Qualified',620],['Proposal',380],['Negotiation',210],['Won',130]].map(([name,value],i)=>({name,value,itemStyle:{color:t.q[i+2]},label:{color:ink(t.q[i+2])}}))}]})});
 add({id:'slope',title:'Slope: 2024 → 2025',sub:'Market share %',w:3,h:280,tags:['Slope Chart'],
  use:'Change between exactly two points in time.',avoid:'Many crossing lines of similar value.',design:'Name and value at both ends; no y-axis needed.',
  option:t=>({tooltip:{},grid:{left:70,right:36,top:8,bottom:24},xAxis:{type:'category',data:['2024','2025'],boundaryGap:false},yAxis:{show:false,min:5},series:[['Acme',31,38],['Birch',27,24],['Cyan',12,19]].map(([name,a,b])=>({name,type:'line',data:[{value:a,label:{show:true,position:'left',formatter:`${name} ${a}`,color:t.ink}},{value:b,label:{show:true,position:'right',formatter:String(b),color:t.ink}}]}))})});
@@ -48,8 +55,10 @@ add({id:'slope',title:'Slope: 2024 → 2025',sub:'Market share %',w:3,h:280,tags
 add({id:'bump',title:'Bump chart: brand rank by quarter',w:6,h:280,tags:['Bump Chart'],
  use:'How ranking order changes over time.',avoid:'When the size of the gaps matters.',design:'Axis inverted so rank 1 is on top; labels at line ends.',
  option:t=>({tooltip:{},grid:{left:8,right:60,top:12,bottom:8,containLabel:true},xAxis:{type:'category',data:['Q1','Q2','Q3','Q4','Q5'],boundaryGap:false},yAxis:{inverse:true,min:1,max:5,interval:1},series:[['Acme',[3,2,1,1,1]],['Birch',[1,1,2,3,4]],['Cyan',[5,4,4,2,2]],['Dune',[2,3,3,4,3]],['Elm',[4,5,5,5,5]]].map(([name,data])=>({name,type:'line',smooth:.3,data,symbolSize:10,endLabel:{show:true,formatter:name,color:t.ink}}))})});
+const segs=[['SMB',45],['Mid-market',30],['Enterprise',25]],mix=[[55,30,15],[35,40,25],[20,30,50]],names=['Basic','Plus','Pro'];
 add({id:'marimekko',title:'Marimekko: segment size and mix',sub:'Column width = market size, height = product share',w:6,h:280,tags:['Marimekko Chart'],
  use:'Two part-to-whole questions at once.',avoid:'Readers who need exact comparisons.',design:'Surface-coloured 2px borders; labels only where they fit.',
- option:t=>{const segs=[['SMB',45],['Mid-market',30],['Enterprise',25]],mix=[[55,30,15],[35,40,25],[20,30,50]],names=['Basic','Plus','Pro'];const d=[];let x=0;segs.forEach(([s,w],i)=>{let y=0;mix[i].forEach((h,k)=>{d.push({name:`${s} · ${names[k]}`,value:[x,y,w,h,k]});y+=h;});x+=w;});
-  return {tooltip:{formatter:p=>`${p.name}: ${p.value[3]}% of a ${p.value[2]}% segment`},xAxis:{min:0,max:100,axisLabel:{formatter:'{value}%'},splitLine:{show:false}},yAxis:{max:100,axisLabel:{formatter:'{value}%'}},series:[{type:'custom',data:d,encode:{x:0,y:1},renderItem:(p,api)=>{const v=i=>api.value(i),a=api.coord([v(0),v(1)+v(3)]),b=api.coord([v(0)+v(2),v(1)]);return {type:'group',children:[{type:'rect',shape:{x:a[0]+1,y:a[1]+1,width:b[0]-a[0]-2,height:b[1]-a[1]-2},style:{fill:t.s[v(4)]}},{type:'text',style:{x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,text:names[v(4)]+' '+v(3)+'%',align:'center',verticalAlign:'middle',fill:'#0b0b0b',fontSize:11}}]};}}]};}});
+ table:()=>({head:['Segment','Segment share %','Product','Share of segment %'],rows:segs.flatMap(([n,w],i)=>mix[i].map((h,k)=>[n,w,names[k],h]))}),
+ option:t=>{const d=[];let x=0;segs.forEach(([s,w],i)=>{let y=0;mix[i].forEach((h,k)=>{d.push({name:`${s} · ${names[k]}`,value:[x,y,w,h,k]});y+=h;});x+=w;});
+  return {tooltip:{formatter:p=>`${DB.esc(p.name)}: ${p.value[3]}% of a ${p.value[2]}% segment`},xAxis:{min:0,max:100,axisLabel:{formatter:'{value}%'},splitLine:{show:false}},yAxis:{max:100,axisLabel:{formatter:'{value}%'}},series:[{type:'custom',data:d,encode:{x:0,y:1},renderItem:(p,api)=>{const v=i=>api.value(i),a=api.coord([v(0),v(1)+v(3)]),b=api.coord([v(0)+v(2),v(1)]);return {type:'group',children:[{type:'rect',shape:{x:a[0]+1,y:a[1]+1,width:b[0]-a[0]-2,height:b[1]-a[1]-2},style:{fill:t.s[v(4)]}},{type:'text',style:{x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,text:names[v(4)]+' '+v(3)+'%',align:'center',verticalAlign:'middle',fill:ink(t.s[v(4)]),fontSize:11}}]};}}]};}});
 </script></body></html>

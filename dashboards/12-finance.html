@@ -1,27 +1,31 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/style.css"></head><body><script src="../vendor/echarts.min.js"></script><script src="../assets/core.js"></script><script>
-const {months,int,rnd,series,fmt}=DB;
-DB.init({id:'12-finance',title:'Finance & cash flow',sub:'Statement first, then what moved the cash. All money in $K.'});
+const {months,series,fmt}=DB;
+const {filters}=DB.init({id:'12-finance',title:'Finance & cash flow',sub:'Statement first, then what moved the cash. All money in $K.'});
 const add=DB.card;
+const sparks=[series(12,300,9,8),series(12,57,.4,.6),series(12,150,3,4),series(12,26,-.6,.4)];
 add({id:'fin-summary',title:'Headline numbers',w:12,tags:['KPI Cards','Executive Summary','Delta Indicators','Sparkline'],
  use:'The four figures a finance review opens with.',avoid:'More than 5 tiles; the eye stops ranking them.',design:'Same order in every tile: label, value, change, trend.',
- render:(el,t)=>DB.tiles(el,[['Revenue',{value:'$4.82M',delta:9.4,spark:series(12,300,9,8)}],['Gross margin',{value:'61.3%',delta:1.2,spark:series(12,57,.4,.6)}],['Operating expense',{value:'$2.11M',delta:4.7,good:false,spark:series(12,150,3,4)}],['Cash runway',{value:'19 months',delta:-5,spark:series(12,26,-.6,.4)}]],t)});
+ render:(el,t)=>DB.tiles(el,[['Revenue',{value:'$4.82M',delta:9.4,spark:sparks[0]}],['Gross margin',{value:'61.3%',delta:1.2,spark:sparks[1]}],['Operating expense',{value:'$2.11M',delta:4.7,good:false,spark:sparks[2]}],['Cash runway',{value:'19 months',delta:-5,spark:sparks[3]}]],t)});
 const pl=[['Revenue',[['Subscriptions',3120,2950],['Services',1240,1310],['Licences',460,420]]],['Cost of sales',[['Hosting',-720,-640],['Delivery staff',-1145,-1150]]],['Operating expense',[['Salaries',-1310,-1280],['Marketing',-505,-430],['Rent and tools',-295,-310]]]];
 const open=new Set(['Revenue']);
 const statement=add({id:'pl',title:'Profit and loss',sub:'Click a group to expand',w:7,tags:['Hierarchical Table','Expandable Rows','Variance Indicators','Conditional Formatting','Summary Footer'],
  use:'Exact values with a natural hierarchy.',avoid:'Charting what people need to quote to the dollar.',design:'Variance is signed and coloured by effect on profit.',
  render:el=>{const sum=(a,i)=>a.reduce((s,r)=>s+r[i],0),v=(a,b)=>`<td class="n">${fmt(a)}</td><td class="n">${fmt(b)}</td><td class="n ${a>=b?'up':'down'}">${a>=b?'+':''}${fmt(a-b)}</td>`,all=pl.flatMap(g=>g[1]);
-  el.innerHTML=`<table><thead><tr><th>Line</th><th class="n">Actual</th><th class="n">Budget</th><th class="n">Variance</th></tr></thead><tbody>${pl.map(([g,rows])=>`<tr data-g="${g}" tabindex="0" style="cursor:pointer"><td><b>${open.has(g)?'▾':'▸'} ${g}</b></td>${v(sum(rows,1),sum(rows,2))}</tr>`+(open.has(g)?rows.map(r=>`<tr><td style="padding-left:28px">${r[0]}</td>${v(r[1],r[2])}</tr>`).join(''):'')).join('')}</tbody><tfoot><tr><th>Operating profit</th><th class="n">${fmt(sum(all,1))}</th><th class="n">${fmt(sum(all,2))}</th><th class="n">${fmt(sum(all,1)-sum(all,2))}</th></tr></tfoot></table>`;
-  el.querySelectorAll('tr[data-g]').forEach(tr=>{tr.onclick=()=>{const g=tr.dataset.g;open.has(g)?open.delete(g):open.add(g);statement.redraw();};tr.onkeydown=e=>e.key==='Enter'&&tr.click();});}});
+  el.innerHTML=`<table><thead><tr><th>Line</th><th class="n">Actual</th><th class="n">Budget</th><th class="n">Variance</th></tr></thead><tbody>${pl.map(([g,rows])=>`<tr data-g="${DB.esc(g)}" style="cursor:pointer"><td><button type="button" class="rowbtn" data-key="group-${DB.esc(g)}" aria-expanded="${open.has(g)}"><b>${open.has(g)?'▾':'▸'} ${DB.esc(g)}</b></button></td>${v(sum(rows,1),sum(rows,2))}</tr>`+(open.has(g)?rows.map(r=>`<tr><td style="padding-left:28px">${DB.esc(r[0])}</td>${v(r[1],r[2])}</tr>`).join(''):'')).join('')}</tbody><tfoot><tr><th>Operating profit</th><th class="n">${fmt(sum(all,1))}</th><th class="n">${fmt(sum(all,2))}</th><th class="n">${fmt(sum(all,1)-sum(all,2))}</th></tr></tfoot></table>`;
+  el.querySelectorAll('tr[data-g]').forEach(tr=>{tr.onclick=()=>{const g=tr.dataset.g;open.has(g)?open.delete(g):open.add(g);statement.redraw();};});}});
+const steps=[['Opening',5200,1],['Collections',4650],['Payroll',-2455],['Suppliers',-1320],['Tax',-410],['Capex',-280],['Closing',5385,1]];
 add({id:'cashbridge',title:'Cash bridge, this quarter',sub:'Opening to closing balance',w:5,h:300,tags:['Waterfall Chart'],
  use:'Explaining why the balance changed.',avoid:'Mixing flows and balances without marking totals.',design:'Inflows blue, outflows red, balances grey.',
- option:t=>{const steps=[['Opening',5200,1],['Collections',4650],['Payroll',-2455],['Suppliers',-1320],['Tax',-410],['Capex',-280],['Closing',5385,1]];let run=0;const base=[],val=[];steps.forEach(([,v,total])=>{if(total){base.push(0);val.push({value:v,itemStyle:{color:t.ink2}});run=v;}else{base.push(v<0?run+v:run);val.push({value:Math.abs(v),itemStyle:{color:v<0?t.crit:t.s[0]}});run+=v;}});
+ table:()=>({head:['Step','$K'],rows:steps.map(([n,v])=>[n,v])}),
+ option:t=>{let run=0;const base=[],val=[];steps.forEach(([,v,total])=>{if(total){base.push(0);val.push({value:v,itemStyle:{color:t.ink2}});run=v;}else{base.push(v<0?run+v:run);val.push({value:Math.abs(v),itemStyle:{color:v<0?t.crit:t.s[0]}});run+=v;}});
   return {tooltip:{},xAxis:{type:'category',data:steps.map(s=>s[0]),axisLabel:{interval:0,rotate:30}},yAxis:{},series:[{name:'Starts at',type:'bar',stack:'w',silent:true,itemStyle:{color:'transparent'},emphasis:{disabled:true},tooltip:{show:false},data:base},{name:'Amount',type:'bar',stack:'w',label:{show:true,position:'top',color:t.ink},data:val}]};}});
-const income=series(12,330,11,14),spend=series(12,290,5,9);
-add({id:'inout',title:'Money in vs money out',sub:'Monthly',w:6,h:260,tags:['Line Chart','Hover Tooltips','Interactive Legends','Time-Series Analysis'],
+let span=12;const income=[1390,1410,1450,1440,1480,1500,1470,1490,1520,1520,1540,1590],spend=[1480,1520,1540,1560,1560,1600,1720,1940,1970,1570,1445,1450];
+const inout=add({id:'inout',title:'Money in vs money out',sub:'Monthly',w:6,h:260,tags:['Line Chart','Hover Tooltips','Interactive Legends','Time-Series Analysis'],
  use:'Two flows in the same unit.',avoid:'A second y-axis.',design:'The gap between lines is the story; keep both on one scale.',
- option:()=>({legend:{left:0},tooltip:{trigger:'axis'},xAxis:{type:'category',data:months},yAxis:{scale:true},series:[{name:'In',type:'line',data:income},{name:'Out',type:'line',data:spend}]})});
-add({id:'runway',title:'Cash balance forecast',sub:'Solid is actual, dashed is projected; red line is the minimum reserve',w:6,h:260,tags:['Forecasting','Threshold Lines','Chart Annotations'],
+ option:()=>({legend:{left:0},tooltip:{trigger:'axis'},xAxis:{type:'category',data:months.slice(-span)},yAxis:{scale:true},series:[{name:'In',type:'line',data:income.slice(-span)},{name:'Out',type:'line',data:spend.slice(-span)}]})});
+add({id:'runway',title:'Cash balance forecast',sub:'Solid is actual, dashed is projected with next year\u2019s hiring plan; red line is the minimum reserve',w:6,h:260,tags:['Forecasting','Threshold Lines','Chart Annotations'],
  use:'Showing when a limit will be reached.',avoid:'A projection that looks like measured data.',design:'Change line style, not hue, where the forecast starts.',
- option:t=>{const m=['Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun'],a=[6100,5900,5750,5600,5520,5385],f=[5385,5050,4700,4380,4020,3700,3350];
+ option:t=>{const m=['Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun'],a=[6100,5650,5200,5150,5245,5385],f=[5385,5100,4820,4540,4250,3970,3690];
   return {legend:{left:0},tooltip:{trigger:'axis'},xAxis:{type:'category',data:m},yAxis:{min:2000},series:[{name:'Actual',type:'line',data:a,color:t.s[0]},{name:'Forecast',type:'line',color:t.s[0],lineStyle:{type:'dashed'},data:[...Array(5).fill(null),...f],markLine:{silent:true,symbol:'none',lineStyle:{color:t.crit},label:{position:'insideStartTop',formatter:'Minimum reserve',color:t.ink2},data:[{yAxis:3000}]}}]};}});
+DB.range(filters,'Cash flow period',[['3 months',3],['6 months',6],['12 months',12]],12,n=>{span=n;inout.redraw();});
 </script></body></html>

@@ -1,17 +1,19 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/style.css"></head><body><script src="../vendor/echarts.min.js"></script><script src="../assets/core.js"></script><script>
-const {months,int,rnd,series,fmt}=DB;
-DB.init({id:'15-people',title:'People & HR',sub:'Who we have, who is leaving, and who we are hiring.'});
+const {months,int,series}=DB;
+const {filters}=DB.init({id:'15-people',title:'People & HR',sub:'Who we have, who is leaving, and who we are hiring.'});
 const add=DB.card;
 const depts=['Engineering','Sales','Support','Product','Operations'];
+const heads=series(12,380,4,3);
 add({id:'hr-summary',title:'Headline numbers',w:12,tags:['KPI Cards','Delta Indicators','Progress Indicators'],
  use:'Size, movement and hiring progress.',avoid:'Showing personal data on a shared screen.',design:'Aggregates only; no names anywhere on the page.',
- render:(el,t)=>DB.tiles(el,[['Headcount',{value:'428',delta:5.4,spark:series(12,380,4,3)}],['Attrition, 12 months',{value:'11.2%',delta:-1.8,good:false,note:'vs last year'}],['Time to hire',{value:'34 days',delta:-8,good:false}],['Hiring plan filled',{value:'68%',progress:68}]],t)});
+ render:(el,t)=>DB.tiles(el,[['Headcount',{value:'428',delta:5.4,spark:heads}],['Attrition, 12 months',{value:'11.2%',delta:-1.8,good:false,note:'vs last year'}],['Time to hire',{value:'34 days',delta:-8,good:false}],['Hiring plan filled',{value:'68%',progress:68}]],t)});
 add({id:'headcount',title:'Headcount by department',sub:'Stacked by contract type',w:6,h:280,tags:['Stacked Chart','Column Chart','Interactive Legends'],
  use:'Totals with a small number of parts.',avoid:'Stacking more than 3 or 4 types.',design:'Permanent sits on the baseline so it compares cleanly.',
  option:t=>({legend:{left:0},tooltip:{trigger:'axis'},xAxis:{type:'category',data:depts,axisLabel:{interval:0}},yAxis:{},series:[['Permanent',[142,78,61,34,40]],['Contract',[22,9,14,4,11]],['Intern',[6,2,2,2,1]]].map(([name,data])=>({name,type:'bar',stack:'h',itemStyle:{borderColor:t.surface,borderWidth:1},data}))})});
-add({id:'flow',title:'Joiners and leavers',sub:'People per month; leavers shown below zero',w:6,h:280,tags:['Diverging Bar Chart','Variance Indicators'],
+let span=12;const joined=months.map(()=>int(5,14)),left=months.map(()=>-int(2,8));
+const flow=add({id:'flow',title:'Joiners and leavers',sub:'People per month; leavers shown below zero',w:6,h:280,tags:['Diverging Bar Chart','Variance Indicators'],
  use:'Two opposing flows around zero.',avoid:'Two separate charts with different scales.',design:'Axis labels drop the minus sign; direction carries it.',
- option:t=>({legend:{left:0},tooltip:{trigger:'axis',valueFormatter:v=>Math.abs(v)},xAxis:{type:'category',data:months},yAxis:{axisLabel:{formatter:v=>Math.abs(v)}},series:[{name:'Joined',type:'bar',stack:'f',color:t.s[0],data:months.map(()=>int(5,14))},{name:'Left',type:'bar',stack:'f',color:t.s[1],data:months.map(()=>-int(2,8))}]})});
+ option:t=>({legend:{left:0},tooltip:{trigger:'axis',valueFormatter:v=>Math.abs(v)},xAxis:{type:'category',data:months.slice(-span)},yAxis:{axisLabel:{formatter:v=>Math.abs(v)}},series:[{name:'Joined',type:'bar',stack:'f',color:t.s[0],data:joined.slice(-span)},{name:'Left',type:'bar',stack:'f',color:t.s[1],data:left.slice(-span)}]})});
 add({id:'tenure',title:'Tenure distribution',sub:'People by years of service',w:4,h:280,tags:['Histogram','Statistical Distribution'],
  use:'The shape of one numeric variable.',avoid:'Gaps between bins; they suggest categories.',design:'Touching bars with a thin surface gap.',
  option:t=>({tooltip:{},xAxis:{type:'category',data:['<1','1-2','2-3','3-4','4-5','5-7','7+']},yAxis:{},series:[{name:'People',type:'bar',barCategoryGap:'3%',barMaxWidth:80,itemStyle:{borderRadius:[4,4,0,0]},data:[104,96,82,58,41,31,16]}]})});
@@ -21,5 +23,6 @@ add({id:'engagement',title:'Engagement survey',sub:'Score out of 10, this year v
 add({id:'pipeline',title:'Hiring pipeline',sub:'Candidates in each stage by open role',w:4,h:280,tags:['Heatmap Table','Summary Footer','Conditional Formatting'],
  use:'Finding where each role is stuck.',avoid:'A funnel per role.',design:'Shade by count; an empty late stage stands out.',
  render:el=>{const s=['Applied','Screen','Interview','Offer'],r=[['Backend',64,18,6,1],['Designer',41,9,3,0],['Account exec',88,22,9,2],['Support lead',29,7,2,1]];
-  el.innerHTML=`<table><thead><tr><th>Role</th>${s.map(x=>`<th class="n">${x}</th>`).join('')}</tr></thead><tbody>${r.map(([n,...v])=>`<tr><td>${n}</td>${v.map(x=>`<td class="n" style="background:color-mix(in srgb,var(--s1) ${Math.min(50,x)}%,transparent)">${x}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><th>Total</th>${s.map((_,i)=>`<th class="n">${r.reduce((a,x)=>a+x[i+1],0)}</th>`).join('')}</tr></tfoot></table>`;}});
+  el.innerHTML=`<table><thead><tr><th>Role</th>${s.map(x=>`<th class="n">${x}</th>`).join('')}</tr></thead><tbody>${r.map(([n,...v])=>`<tr><td>${DB.esc(n)}</td>${v.map(x=>`<td class="n" style="background:color-mix(in srgb,var(--s1) ${Math.min(50,x)}%,transparent)">${x}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><th>Total</th>${s.map((_,i)=>`<th class="n">${r.reduce((a,x)=>a+x[i+1],0)}</th>`).join('')}</tr></tfoot></table>`;}});
+DB.range(filters,'Joiners and leavers',[['3 months',3],['6 months',6],['12 months',12]],12,n=>{span=n;flow.redraw();});
 </script></body></html>
