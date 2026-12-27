@@ -2,7 +2,7 @@
 
 Open `index.html` in a browser. No server or build step. All data is sample data.
 
-- `dashboards/` 11 pages: 10 themed dashboards and a design system page
+- `dashboards/` 19 pages: 18 themed dashboards and a design system page
 - `assets/core.js` shared card, theme, KPI and table-view code
 - `assets/style.css` color, spacing and grid tokens
 - `vendor/` ECharts 6, Leaflet (bundled, work offline)

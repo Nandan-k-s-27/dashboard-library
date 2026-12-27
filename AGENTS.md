@@ -10,7 +10,7 @@ This repo is a reference for building clean dashboards. Copy its patterns; do no
 ## Build a dashboard
 1. Copy `assets/`, `vendor/` and the closest page in `dashboards/`, keeping the folder layout.
 2. Keep the script order: vendor libraries, `assets/core.js`, then the page script.
-3. Call `DB.init({id,title,sub})` once, then `DB.card({...})` for each card. Use `option` for an ECharts chart or `render` for custom HTML.
+3. Call `DB.init({id,title,sub})` once, then `DB.card({...})` for each card. Use `option` for an ECharts chart or `render` for custom HTML. For a row of headline numbers, call `DB.tiles` inside `render`.
 4. Add the page to `PAGES` in `assets/core.js` (header number and Prev/Next).
 5. Replace every sample array with real data, then remove the `sample data` pill in `DB.init`.
 

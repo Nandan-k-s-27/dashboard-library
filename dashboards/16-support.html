@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/style.css"></head><body><script src="../vendor/echarts.min.js"></script><script src="../assets/core.js"></script><script>
+const {months,int,rnd,series,fmt}=DB;
+DB.init({id:'16-support',title:'Customer support',sub:'Is the queue growing, and are promises being kept?'});
+const add=DB.card;
+add({id:'sp-summary',title:'Headline numbers',w:12,tags:['KPI Cards','Real-Time Monitoring','Delta Indicators'],
+ use:'The state of the queue right now.',avoid:'Averages alone; response times are skewed, so use the median.',design:'Falling response time is green.',
+ render:(el,t)=>DB.tiles(el,[['Open tickets',{value:'342',delta:7.2,good:false,note:'vs last week',spark:series(14,280,4,9)}],['Median first response',{value:'1h 12m',delta:-14,good:false,note:'vs last week'}],['Resolved within SLA',{value:'91%',delta:1.5,note:'vs last week'}],['Satisfaction',{value:'4.5 / 5',delta:0.8,note:'vs last week'}]],t)});
+const weeks=Array.from({length:12},(_,i)=>'W'+(i+1)),created=weeks.map(()=>int(180,260)),solved=created.map((v,i)=>v+(i<7?int(-30,5):int(-5,28)));
+add({id:'volume',title:'Created vs resolved',sub:'Tickets per week',w:8,h:280,tags:['Line Chart','Time-Series Analysis','Hover Tooltips'],
+ use:'Whether the team keeps up.',avoid:'Plotting backlog on a second axis.',design:'Where resolved is under created, the backlog grows.',
+ option:()=>({legend:{left:0},tooltip:{trigger:'axis'},xAxis:{type:'category',data:weeks},yAxis:{scale:true},series:[{name:'Created',type:'line',data:created},{name:'Resolved',type:'line',data:solved}]})});
+add({id:'firstresponse',title:'Time to first response',sub:'Tickets by wait',w:4,h:280,tags:['Histogram','Statistical Distribution','Threshold Lines'],
+ use:'Seeing the long tail an average hides.',avoid:'Unequal bins without labelling them.',design:'Dashed line marks the promised time.',
+ option:t=>({tooltip:{},xAxis:{type:'category',data:['<30m','30-60m','1-2h','2-4h','4-8h','8h+']},yAxis:{},series:[{name:'Tickets',type:'bar',barCategoryGap:'3%',barMaxWidth:80,data:[58,81,96,62,30,15],markLine:{silent:true,symbol:'none',lineStyle:{color:t.ink,type:'dashed'},label:{formatter:'4h target',color:t.ink2},data:[{xAxis:3}]}}]})});
+add({id:'csat',title:'Satisfaction by channel',sub:'% of ratings',w:6,h:260,tags:['Stacked Chart','Bar Chart','Diverging Bar Chart'],
+ use:'Comparing rating mix across groups.',avoid:'A pie per channel.',design:'Bad to good in red, grey, blue; every bar totals 100.',
+ option:t=>({legend:{left:0},tooltip:{trigger:'axis',valueFormatter:v=>v+'%'},xAxis:{max:100},yAxis:{type:'category',data:['Chat','Email','Phone','Social'],inverse:true},series:[['Unhappy',t.crit,[6,11,8,19]],['Neutral',t.axis,[12,18,13,22]],['Happy',t.s[0],[82,71,79,59]]].map(([name,color,data])=>({name,type:'bar',stack:'c',color,itemStyle:{borderColor:t.surface,borderWidth:1},data}))})});
+const h=['00','03','06','09','12','15','18','21'],d=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const load=d.flatMap((_,y)=>h.map((_,x)=>[x,y,int(1,10)+(y<5&&x>=3&&x<=5?30:0)+(y===0&&x===3?14:0)]));
+add({id:'arrivals',title:'When tickets arrive',sub:'Use it to plan shifts',w:6,h:260,tags:['Heatmap'],
+ use:'Weekly rhythm of demand.',avoid:'Printing a number in every cell at this density.',design:'One hue; hover gives the count.',
+ option:t=>({tooltip:{},grid:{left:8,right:8,top:8,bottom:8,containLabel:true},xAxis:{type:'category',data:h},yAxis:{type:'category',data:d,inverse:true},visualMap:{show:false,min:0,max:54,inRange:{color:t.q}},series:[{name:'Tickets',type:'heatmap',itemStyle:{borderColor:t.surface,borderWidth:2},data:load}]})});
+add({id:'atrisk',title:'Tickets at risk of breaching SLA',w:12,tags:['Interactive Data Grid','Conditional Formatting'],
+ use:'A work list: what to pick up next.',avoid:'Colour as the only status signal.',design:'Sorted by time left; status has a symbol and a word.',
+ render:el=>{const s={b:['✕ Breached','crit'],r:['▲ At risk','serious'],w:['● Watch','warn']};
+  el.innerHTML=`<div class="scroll"><table><thead><tr><th>Ticket</th><th>Subject</th><th>Priority</th><th>Owner</th><th class="n">Time left</th><th>Status</th></tr></thead><tbody>${[['#4821','Cannot log in after reset','P1','Team A','-0h 20m','b'],['#4830','Invoice totals wrong','P1','Team B','0h 35m','r'],['#4798','Export stuck at 90%','P2','Team A','1h 10m','r'],['#4844','Webhook retries failing','P2','Team C','2h 05m','w'],['#4851','Timezone shows incorrectly','P3','Team B','3h 40m','w']].map(([a,b,c,o,l,k])=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td><td>${o}</td><td class="n">${l}</td><td><span class="dot" style="background:var(--${s[k][1]})"></span>${s[k][0]}</td></tr>`).join('')}</tbody></table></div>`;}});
+</script></body></html>

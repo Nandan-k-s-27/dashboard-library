@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/style.css"></head><body><script src="../vendor/echarts.min.js"></script><script src="../assets/core.js"></script><script>
+const {months,int,rnd,series,fmt}=DB;
+DB.init({id:'14-product',title:'Product & SaaS metrics',sub:'Growth is revenue movement plus whether people come back.'});
+const add=DB.card;
+add({id:'pd-summary',title:'Headline numbers',w:12,tags:['KPI Cards','Metric Cards','Delta Indicators','Sparkline'],
+ use:'Recurring revenue and usage at a glance.',avoid:'Cumulative totals that can only rise.',design:'Churn is red when it rises.',
+ render:(el,t)=>DB.tiles(el,[['Monthly recurring revenue',{value:'$612K',delta:4.8,spark:series(12,420,16,6)}],['Active accounts',{value:'3,284',delta:3.1,spark:series(12,2500,66,30)}],['Net revenue retention',{value:'112%',delta:2,spark:series(12,104,.7,.8)}],['Monthly churn',{value:'2.1%',delta:-0.4,good:false,spark:series(12,3,-.08,.1)}]],t)});
+add({id:'mrr',title:'MRR movement',sub:'$K gained above zero, lost below',w:8,h:300,tags:['Diverging Bar Chart','Stacked Chart','Interactive Legends'],
+ use:'Separating growth from leakage.',avoid:'Showing only the net figure.',design:'Gains stack up, losses stack down from one zero line.',
+ option:t=>{const mk=(name,color,a,b,sign)=>({name,type:'bar',stack:'m',color,itemStyle:{borderColor:t.surface,borderWidth:1},data:months.map(()=>sign*int(a,b))});
+  return {legend:{left:0},tooltip:{trigger:'axis'},xAxis:{type:'category',data:months},yAxis:{},series:[mk('New',t.s[0],24,44,1),mk('Expansion',t.s[2],10,24,1),mk('Contraction',t.s[3],3,9,-1),mk('Churn',t.crit,8,18,-1)]};}});
+add({id:'plans',title:'Accounts by plan',w:4,h:300,tags:['Donut Chart'],
+ use:'A rough split into a few parts.',avoid:'More than 5 slices.',design:'Labels sit on the legend; the ring stays clean.',
+ option:t=>({legend:{bottom:0},tooltip:{},series:[{type:'pie',radius:['52%','74%'],center:['50%','44%'],label:{show:false},itemStyle:{borderColor:t.surface,borderWidth:2},data:[{name:'Free',value:1810},{name:'Team',value:940},{name:'Business',value:412},{name:'Enterprise',value:122}]}]})});
+add({id:'active',title:'Daily vs monthly active users',w:6,h:280,tags:['Area Chart','Time-Series Analysis','Zoom and Pan'],
+ use:'Habit (daily) against reach (monthly).',avoid:'Reporting stickiness without both inputs.',design:'Drag the slider to narrow the range.',
+ option:()=>{const d=Array.from({length:90},(_,i)=>'Day '+(i+1)),mau=series(90,8200,28,60),dau=mau.map((v,i)=>Math.round(v*(i%7>4?.18:.34)+int(-90,90)));
+  return {legend:{left:0},tooltip:{trigger:'axis'},grid:{left:8,right:16,top:36,bottom:44,containLabel:true},dataZoom:[{type:'slider',height:18,bottom:8}],xAxis:{type:'category',data:d},yAxis:{},series:[{name:'Monthly active',type:'line',showSymbol:false,data:mau},{name:'Daily active',type:'line',showSymbol:false,areaStyle:{opacity:.12},data:dau}]};}});
+add({id:'retention',title:'Retention by sign-up month',sub:'% of accounts still active',w:6,h:280,tags:['Cohort Analysis','Retention Analysis','Heatmap'],
+ use:'Seeing whether newer cohorts stay longer.',avoid:'Averaging cohorts of different age.',design:'Empty cells stay empty; value printed in each cell.',
+ option:t=>{const c=['Jan','Feb','Mar','Apr','May','Jun'],d=c.flatMap((_,r)=>Array.from({length:6-r},(_,m)=>{const v=m?Math.round(100-22*Math.log(m+1)+r*2+rnd(-2,2)):100;return {value:[m,r,v],label:{color:v>70?'#fff':'#0b0b0b'}};}));
+  return {tooltip:{},grid:{left:8,right:8,top:8,bottom:8,containLabel:true},xAxis:{type:'category',data:['M0','M1','M2','M3','M4','M5']},yAxis:{type:'category',data:c,inverse:true},visualMap:{show:false,min:40,max:100,inRange:{color:['#cce3fd','#9dc8f7','#6aabf1','#2370cd','#0e3d7e']}},series:[{name:'Retained %',type:'heatmap',label:{show:true},itemStyle:{borderColor:t.surface,borderWidth:2},data:d}]};}});
+add({id:'adoption',title:'Feature adoption',sub:'% of active accounts using each feature in 30 days',w:12,h:240,tags:['Bar Chart','Ranking Cards'],
+ use:'Ranking many named items.',avoid:'Vertical columns with rotated names.',design:'Horizontal, sorted, one colour, value at the bar end.',
+ option:t=>({tooltip:{},xAxis:{max:100},yAxis:{type:'category',inverse:true,data:['Dashboards','Export','Alerts','Integrations','API','Automations']},series:[{type:'bar',label:{show:true,position:'right',color:t.ink,formatter:'{c}%'},itemStyle:{borderRadius:[0,4,4,0]},data:[86,64,51,38,27,14]}]})});
+</script></body></html>

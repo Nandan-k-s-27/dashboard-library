@@ -31,7 +31,10 @@
    "Sparkline",
    "Bump Chart",
    "Slope Chart",
-   "Marimekko Chart"
+   "Marimekko Chart",
+   "Gantt Chart",
+   "Burndown Chart",
+   "Diverging Bar Chart"
   ]
  },
  {

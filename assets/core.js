@@ -1,6 +1,6 @@
 /* Shared engine: page chrome, cards, theming, table view. All data on these pages is sample data. */
 const DB=(()=>{
-const PAGES=[['01-executive','Executive overview'],['02-sales','Sales performance'],['03-markets','Markets & forecasting'],['04-customer','Customer journey'],['05-statistics','Statistics lab'],['06-hierarchy','Hierarchy & networks'],['07-geo','World geo intelligence'],['08-logistics','Logistics & terrain'],['09-operations','Real-time operations'],['10-datagrid','Data grid workbench'],['11-design','Design system']];
+const PAGES=[['01-executive','Executive overview'],['02-sales','Sales performance'],['03-markets','Markets & forecasting'],['04-customer','Customer journey'],['05-statistics','Statistics lab'],['06-hierarchy','Hierarchy & networks'],['07-geo','World geo intelligence'],['08-logistics','Logistics & terrain'],['09-operations','Real-time operations'],['10-datagrid','Data grid workbench'],['11-design','Design system'],['12-finance','Finance & cash flow'],['13-marketing','Marketing performance'],['14-product','Product & SaaS metrics'],['15-people','People & HR'],['16-support','Customer support'],['17-inventory','Inventory & supply chain'],['18-projects','Project portfolio'],['19-reliability','Service reliability']];
 const charts=[],customs=[];let grid;
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim();
 const T=()=>{const o={};['page','surface','ink','ink2','grid','axis','border','good','warn','serious','crit','mid','wash'].forEach(k=>o[k]=css(k));
@@ -105,5 +105,10 @@ function sparkline(v,color,w=200,h=36){
  const lo=Math.min(...v),hi=Math.max(...v),p=v.map((y,i)=>[i*(w-8)/(v.length-1)+4,h-4-(y-lo)/(hi-lo||1)*(h-8)]);
  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" role="img" aria-label="trend"><polyline fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke" points="${p.join(' ')}"/><circle cx="${p.at(-1)[0]}" cy="${p.at(-1)[1]}" r="3" fill="${color}"/></svg>`;
 }
-return {PAGES,init,card,kpi,sparkline,rnd,int,gauss,series,fmt,months,el,T,redraw};
+// a row of KPI tiles inside one card: items are [label, {value,delta,good,note,spark,progress}]
+function tiles(box,items,t){
+ const row=el('div','bar');row.style.cssText='gap:var(--sp5);align-items:stretch';box.append(row);
+ items.forEach(([label,o])=>{const c=el('div');c.style.cssText='flex:1;min-width:170px';const v=el('div');c.append(el('div','muted small',label),v);row.append(c);kpi(v,o,t);});
+}
+return {PAGES,init,card,kpi,tiles,sparkline,rnd,int,gauss,series,fmt,months,el,T,redraw};
 })();
