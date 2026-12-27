@@ -13,6 +13,9 @@ Map tiles on page 08 (OpenStreetMap, Esri, OpenTopoMap) need internet; check eac
 ## Starting a new dashboard
 Find the question in the chooser on page 11, then follow [Build a dashboard](AGENTS.md#build-a-dashboard) in AGENTS.md. That is the one procedure, for people and agents alike.
 
+## Deploy
+Static site. On Vercel, import the repo with framework preset "Other" and leave the build and output settings empty. `vercel.json` sets security headers; `.vercelignore` keeps docs, tests and tools off the site.
+
 ## Tests
 `node tests/run.js`
 
