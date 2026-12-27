@@ -1,0 +1,160 @@
+# Dashboard library
+
+> Working dashboard pages for agents and developers to copy from. Plain HTML, ECharts and Leaflet, no build step. All numbers on the pages are sample data.
+
+## How to use this from another project
+
+1. Understand the user's project first: its subject, who reads the dashboard, the decisions they make, and the data that actually exists (tables, columns, how often it updates). Read their code and data; do not guess.
+2. Choose one primary page from the table below by matching the questions and the data, not just the subject name.
+3. Read that page's blueprint (`reference/<id>.md`) for the layout, card widths and the reason for each card.
+4. Borrow single cards from other pages through the technique index. Drop every card the data cannot fill.
+5. Check chart choice and layout against https://dashboard-library-psi.vercel.app/reference/11-design.md.
+6. Copy the code by following "Build a dashboard" in https://raw.githubusercontent.com/Nandan-k-s-27/dashboard-library/main/AGENTS.md. Clone https://github.com/Nandan-k-s-27/dashboard-library or fetch raw files; fetching a live HTML page as text loses its scripts.
+7. Tell the user which page and cards you chose, why, and which data is missing. Never ship the sample numbers as their data.
+
+If no page fits well, start from the closest layout and pick charts with the chooser on page 11.
+
+## Pages
+
+| id | Page | Fits | Questions it answers | Data it needs |
+|---|---|---|---|---|
+| [01-executive](https://dashboard-library-psi.vercel.app/reference/01-executive.md) | Executive overview | company or product overview, leadership or board summary, monthly business review | Are we on plan? Which one number matters most? Which department needs attention? | a headline measure by month with its target; a few KPIs with their previous value; scores by department |
+| [02-sales](https://dashboard-library-psi.vercel.app/reference/02-sales.md) | Sales performance | sales, revenue, e-commerce, retail, orders, CRM pipeline | Which region, product or seller drives revenue? What moved profit? What causes most complaints? | orders or deals with date, region, product, seller, amount and stage; costs for a profit bridge; complaint causes |
+| [03-markets](https://dashboard-library-psi.vercel.app/reference/03-markets.md) | Markets & forecasting | stocks, crypto, trading, investment portfolio, any daily time series needing a forecast or anomaly detection | Where is the price or measure heading? Which points are unusual? | a daily series: date, open, high, low, close, volume; or date and one value |
+| [12-finance](https://dashboard-library-psi.vercel.app/reference/12-finance.md) | Finance & cash flow | accounting, budgeting, P&L, cash flow, startup runway, personal finance | Are we profitable? Where did cash go? How long will it last? | income and expense lines by month with budget; opening and closing cash |
+| [04-customer](https://dashboard-library-psi.vercel.app/reference/04-customer.md) | Customer journey | web or app analytics, user journey, conversion, retention study, survey of users | Where do visitors come from and drop off? Who stays? How do users switch between plans? | events with user, date, source, step and outcome; sign-up date per user; device; satisfaction ratings |
+| [13-marketing](https://dashboard-library-psi.vercel.app/reference/13-marketing.md) | Marketing performance | advertising, campaigns, channels, lead generation, social media | Which channel is worth its spend? Where do leads drop off? When do people engage? | spend, visits, leads and customers by channel and campaign; lifetime value; engagement by day and hour |
+| [14-product](https://dashboard-library-psi.vercel.app/reference/14-product.md) | Product & SaaS metrics | SaaS, subscriptions, app usage, membership | Is recurring revenue growing? Do users come back? Which features get used? | subscriptions with plan and amount; daily and monthly active users; sign-up cohort; feature events |
+| [16-support](https://dashboard-library-psi.vercel.app/reference/16-support.md) | Customer support | helpdesk, ticketing, complaints, service requests | Is the backlog growing? Are we inside the SLA? When do requests arrive? | tickets with created, first response and resolved times, channel, priority and rating |
+| [09-operations](https://dashboard-library-psi.vercel.app/reference/09-operations.md) | Real-time operations | live monitoring, IoT sensors, server or factory status, job queues | Is everything healthy right now? What is near its limit? Which days had incidents? | a stream of timestamped readings with limits; status per service; event counts per day |
+| [19-reliability](https://dashboard-library-psi.vercel.app/reference/19-reliability.md) | Service reliability | SRE, uptime, incidents, API performance, DevOps | Did we meet the objective? How much error budget is left? How slow is the slowest request? | availability by day; incidents with severity and duration; request latencies |
+| [08-logistics](https://dashboard-library-psi.vercel.app/reference/08-logistics.md) | Logistics & terrain | delivery, fleet, transport, GPS tracking, field sites, outdoor routes, terrain | Where are vehicles or sites? What route was taken? What does the ground look like? | latitude, longitude and time; stops in order; warehouses and lanes; elevation grid |
+| [17-inventory](https://dashboard-library-psi.vercel.app/reference/17-inventory.md) | Inventory & supply chain | stock, warehouse, supply chain, procurement, manufacturing materials | What must be reordered? Which items matter most? Which suppliers are late? | items with stock, reorder point, daily use and value; suppliers with spend and on-time rate; shipments |
+| [18-projects](https://dashboard-library-psi.vercel.app/reference/18-projects.md) | Project portfolio | project management, software sprints, construction schedule, portfolio tracking | Are projects on schedule? What is at risk? Who is overloaded? | tasks with start, end, owner and status; story points by day; risks with likelihood and impact |
+| [15-people](https://dashboard-library-psi.vercel.app/reference/15-people.md) | People & HR | HR, workforce, recruiting, employee surveys, school or team rosters | How many people, where, and are they staying? How is hiring going? | employees with department, start and end date; survey scores; candidates by stage |
+| [05-statistics](https://dashboard-library-psi.vercel.app/reference/05-statistics.md) | Statistics lab | exploratory data analysis, data science or ML project, research or experiment results, survey statistics | How is a variable distributed? How do groups differ? What correlates with what? | one row per observation with several numeric columns and a few categories |
+| [06-hierarchy](https://dashboard-library-psi.vercel.app/reference/06-hierarchy.md) | Hierarchy & networks | org or category trees, file or budget breakdowns, dependency or relationship graphs, classification rules | What is the whole made of? How are items connected? Which rules lead to an outcome? | parent-child rows with a size; or nodes and edges |
+| [07-geo](https://dashboard-library-psi.vercel.app/reference/07-geo.md) | World geo intelligence | any data with country, city or coordinates: market coverage, demographics, shipments, public health | Where is it concentrated? How do places compare? What flows between them? | country names or latitude and longitude, with a value; origin and destination for flows |
+| [10-datagrid](https://dashboard-library-psi.vercel.app/reference/10-datagrid.md) | Data grid workbench | record browsing, admin tools, reporting tables, pivot analysis | Can I find, sort and total individual records? | a flat table of records; two categories and a measure to pivot |
+| [11-design](https://dashboard-library-psi.vercel.app/reference/11-design.md) | Design system | read this for every project: chart chooser, color, spacing and layout rules | Which chart answers my question? How should the page be laid out? | none |
+
+## Technique index
+
+Each entry is `page#card`. Open the blueprint of that page, then find the card id in its source.
+
+- Bar Chart: 01-executive#variance, 04-customer#funnelan, 14-product#adoption, 16-support#csat
+- Column Chart: 02-sales#region, 03-markets#volume, 15-people#headcount, 19-reliability#incidents
+- Line Chart: 01-executive#target, 04-customer#retention, 09-operations#rps, 09-operations#latency
+- Area Chart: 03-markets#forecast, 03-markets#area, 14-product#active, 17-inventory#abc
+- Stacked Chart: 02-sales#stacked, 03-markets#area, 13-marketing#mk-spend, 14-product#mrr
+- Grouped Chart: 02-sales#grouped
+- Pie Chart: 04-customer#pie
+- Donut Chart: 01-executive#mix, 14-product#plans
+- Scatter Plot: 05-statistics#scatter, 13-marketing#mk-unit, 17-inventory#suppliers, 18-projects#risk
+- Bubble Chart: 05-statistics#bubble, 13-marketing#mk-unit
+- Histogram: 05-statistics#histogram, 15-people#tenure, 16-support#firstresponse
+- Box Plot: 05-statistics#box
+- Violin Plot: 05-statistics#violin
+- Heatmap: 04-customer#cohort, 05-statistics#corr, 09-operations#calendar, 13-marketing#mk-time
+- Waterfall Chart: 02-sales#waterfall, 12-finance#cashbridge
+- Funnel Chart: 02-sales#funnel, 13-marketing#mk-funnel
+- Treemap: 06-hierarchy#treemap
+- Sunburst: 06-hierarchy#sunburst
+- Sankey Diagram: 04-customer#sankey
+- Chord Diagram: 04-customer#chord
+- Radar Chart: 04-customer#radar, 15-people#engagement
+- Bullet Chart: 01-executive#bullet, 17-inventory#reorder
+- Gauge Chart: 09-operations#gauge
+- Candlestick Chart: 03-markets#candles
+- Pareto Chart: 02-sales#pareto, 17-inventory#abc
+- Calendar Heatmap: 09-operations#calendar
+- Sparkline: 01-executive#hero, 01-executive#orders, 01-executive#aov, 01-executive#churn
+- Bump Chart: 02-sales#bump
+- Slope Chart: 02-sales#slope
+- Marimekko Chart: 02-sales#marimekko
+- Gantt Chart: 18-projects#gantt
+- Burndown Chart: 18-projects#burndown
+- Diverging Bar Chart: 14-product#mrr, 15-people#flow, 16-support#csat
+- Choropleth Map: 07-geo#choropleth
+- Geographic Heatmap: 07-geo#geoheat
+- Bubble Map: 07-geo#bubblemap
+- Point Map: 07-geo#pointmap
+- Cluster Map: 07-geo#clustermap
+- Density Map: 07-geo#density
+- Hexbin Map: 07-geo#hexbin
+- Flow Map: 07-geo#flowmap
+- Route Map: 08-logistics#route
+- Arc Map: 07-geo#arcmap
+- Contour Map: 08-logistics#contour
+- Cartogram: 07-geo#cartogram
+- 3D Globe: 07-geo#globe
+- Satellite Map: 08-logistics#satellite
+- Terrain Map: 08-logistics#terrain
+- Network Map: 08-logistics#netmap
+- GPS Tracking Map: 08-logistics#gps
+- KPI Cards: 01-executive#hero, 12-finance#fin-summary, 13-marketing#mk-summary, 14-product#pd-summary
+- Metric Cards: 01-executive#orders, 01-executive#aov, 01-executive#churn, 14-product#pd-summary
+- Scorecards: 01-executive#bullet, 09-operations#status, 13-marketing#mk-table, 18-projects#portfolio
+- Executive Summary: 01-executive#hero, 12-finance#fin-summary, 18-projects#pj-summary
+- Progress Indicators: 01-executive#compare, 09-operations#circular, 09-operations#progress, 13-marketing#mk-summary
+- Circular Progress: 09-operations#circular
+- Radial Gauge: 09-operations#radial
+- Target vs Actual: 01-executive#target, 01-executive#bullet, 09-operations#radial, 17-inventory#iv-summary
+- Variance Indicators: 01-executive#variance, 09-operations#status, 12-finance#pl, 15-people#flow
+- Delta Indicators: 01-executive#hero, 01-executive#orders, 01-executive#aov, 01-executive#churn
+- Trend Indicators: 01-executive#hero, 09-operations#status, 13-marketing#mk-summary, 18-projects#burndown
+- Ranking Cards: 02-sales#ranking, 14-product#adoption
+- Comparison Cards: 01-executive#compare
+- Time-Series Analysis: 03-markets#forecast, 09-operations#rps, 09-operations#latency, 12-finance#inout
+- Cohort Analysis: 04-customer#cohort, 14-product#retention
+- Retention Analysis: 04-customer#retention, 14-product#retention
+- Funnel Analysis: 04-customer#funnelan, 13-marketing#mk-funnel
+- Network Graph: 06-hierarchy#force, 06-hierarchy#circular
+- Force-Directed Graph: 06-hierarchy#force
+- Parallel Coordinates: 05-statistics#parallel
+- Dendrogram: 06-hierarchy#dendrogram
+- Decision Tree: 06-hierarchy#decision
+- Correlation Matrix: 05-statistics#corr
+- Anomaly Detection: 03-markets#anomaly
+- Forecasting: 03-markets#forecast, 12-finance#runway, 17-inventory#cover
+- Predictive Analytics: 03-markets#forecast, 06-hierarchy#decision, 17-inventory#cover
+- Statistical Distribution: 05-statistics#distribution, 15-people#tenure, 16-support#firstresponse
+- Regression Analysis: 05-statistics#scatter, 05-statistics#residuals
+- Cross-Filtering: 02-sales#region
+- Drill-Down: 02-sales#stacked, 06-hierarchy#treemap, 06-hierarchy#sunburst, 19-reliability#log
+- Drill-Through: 10-datagrid#datagrid
+- Data Brushing: 03-markets#candles, 05-statistics#scatter, 05-statistics#parallel
+- Dynamic Filtering: 03-markets#candles, 10-datagrid#datagrid
+- Date Range Picker: 03-markets#candles
+- Interactive Legends: 01-executive#mix, 02-sales#grouped, 05-statistics#parallel, 12-finance#inout
+- Hover Tooltips: 01-executive#target, 06-hierarchy#force, 08-logistics#route, 12-finance#inout
+- Zoom and Pan: 03-markets#candles, 03-markets#area, 06-hierarchy#force, 08-logistics#route
+- Chart Annotations: 01-executive#target, 03-markets#forecast, 12-finance#runway, 18-projects#gantt
+- Threshold Lines: 01-executive#target, 02-sales#pareto, 03-markets#anomaly, 09-operations#rps
+- Linked Charts: 02-sales#region, 03-markets#volume
+- Expandable Visualizations: 06-hierarchy#sunburst, 06-hierarchy#decision
+- Interactive Data Grid: 10-datagrid#datagrid, 19-reliability#log
+- Pivot Table: 10-datagrid#pivot
+- Heatmap Table: 10-datagrid#pivot, 10-datagrid#frozen, 13-marketing#mk-table, 15-people#pipeline
+- Hierarchical Table: 06-hierarchy#htable, 12-finance#pl
+- Conditional Formatting: 10-datagrid#datagrid, 12-finance#pl, 15-people#pipeline, 16-support#atrisk
+- Expandable Rows: 06-hierarchy#htable, 10-datagrid#datagrid, 12-finance#pl, 19-reliability#log
+- Frozen Columns: 10-datagrid#frozen
+- Summary Footer: 06-hierarchy#htable, 10-datagrid#datagrid, 10-datagrid#pivot, 12-finance#pl
+- Bento Grid: 01-executive#hero, 11-design#bento
+- Modular Layout: 01-executive#compare, 11-design#spacing, 11-design#modular
+- Card-Based Layout: 01-executive#orders, 01-executive#aov, 01-executive#churn, 11-design#spacing
+- Responsive Dashboard: 11-design#analyst
+- Dark Mode: 11-design#colors, 11-design#modes
+- Light Mode: 11-design#colors, 11-design#modes
+- Glassmorphism: 11-design#glass
+- Visual Hierarchy: 01-executive#hero, 11-design#chooser, 11-design#rules
+- Information Architecture: 11-design#chooser, 11-design#bento, 11-design#analyst
+- Real-Time Monitoring: 08-logistics#gps, 09-operations#gauge, 09-operations#rps, 09-operations#latency
+- Micro Interactions: 09-operations#gauge, 09-operations#skeleton
+- Skeleton Loading: 09-operations#skeleton
+
+## Machine-readable
+
+- [Everything as JSON](https://dashboard-library-psi.vercel.app/reference/index.json): pages, notes and every card
+- [Instructions for agents](https://dashboard-library-psi.vercel.app/AGENTS.md)

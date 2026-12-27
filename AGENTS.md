@@ -2,6 +2,9 @@
 
 This repo is a reference for building clean dashboards. Copy its patterns; do not invent new ones when one here fits.
 
+## Using this library for another project
+Start at `llms.txt`: it says how to match a project to a page and lists every page with the data it needs. `reference/<id>.md` is the layout blueprint of one page.
+
 ## Find a pattern
 - `assets/catalog.js` maps chart and layout terms (`tags`) to a card: `page` is the file in `dashboards/`, `id` is the card. Search it first.
 - Read that card's `use`, `avoid` and `design` fields before copying it.
@@ -30,8 +33,9 @@ These steps are for a new project. To add a page inside this repo, start at step
 - Gaps and padding come from the `--sp*` scale. The grid has 12 columns; set card width with `w`.
 - Check both light and dark themes.
 - One hero number per screen. No dual y-axes.
-- Do not edit `vendor/` or the generated `assets/catalog.js` and `assets/world.js`.
+- Do not edit `vendor/` or the generated `assets/catalog.js`, `assets/world.js`, `llms.txt` and `reference/`.
 
 ## In this repo
+- A new page needs an entry in `tools/guide.json` (what projects it fits and what data it needs).
 - After changing cards, run `node tools/build-index.js`. It rebuilds the index and fails on a tag that is not in `tools/vocabulary.json` or a vocabulary term with no example.
 - Run the tests with `node tests/run.js`.

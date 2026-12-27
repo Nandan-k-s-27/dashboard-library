@@ -22,6 +22,15 @@ it('build-index succeeds and the committed catalog.js is up to date', () => {
   assert.deepEqual(catalogOf(dir), catalogOf(ROOT), 'assets/catalog.js differs from a fresh build');
 });
 
+it('build-index: the agent reference (llms.txt, reference/) is up to date and covers every page', () => {
+  const dir = copy(['assets', 'dashboards', 'tools', 'vendor', 'llms.txt']);
+  const r = node(dir, 'tools/build-index.js');
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const lf = f => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
+  for (const f of ['llms.txt', 'reference/index.json', ...PAGE_IDS.map(id => 'reference/' + id + '.md')])
+    assert.equal(lf(path.join(ROOT, f)), lf(path.join(dir, f)), f + ' differs from a fresh build');
+});
+
 it('build-index: every vocabulary term has an example and every tag is in the vocabulary', () => {
   const { VOCAB, CATALOG } = catalogOf(ROOT), terms = VOCAB.flatMap(g => g.terms), tags = new Set(CATALOG.flatMap(c => c.tags));
   assert.deepEqual(terms.filter(t => !tags.has(t)), []);

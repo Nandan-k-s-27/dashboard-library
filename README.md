@@ -10,6 +10,16 @@ Open `index.html` in a browser. No server or build step. All data is sample data
 
 Map tiles on page 08 (OpenStreetMap, Esri, OpenTopoMap) need internet; check each provider's usage terms before using them in a real product. Loading tiles sends your IP address and the area you are viewing to that provider.
 
+## Use it as a reference with your agent
+Paste this into the agent working on your project:
+
+```
+Understand my project and the data it really has. Then read
+https://dashboard-library-psi.vercel.app/llms.txt and follow its steps to pick
+the dashboard structure that fits best. Tell me which page and cards you chose,
+why, and what data is missing, before you build.
+```
+
 ## Starting a new dashboard
 Find the question in the chooser on page 11, then follow [Build a dashboard](AGENTS.md#build-a-dashboard) in AGENTS.md. That is the one procedure, for people and agents alike.
 

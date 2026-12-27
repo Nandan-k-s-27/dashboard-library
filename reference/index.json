@@ -1,0 +1,2197 @@
+{
+ "site": "https://dashboard-library-psi.vercel.app",
+ "sourceBase": "https://raw.githubusercontent.com/Nandan-k-s-27/dashboard-library/main",
+ "howToUse": "https://dashboard-library-psi.vercel.app/llms.txt",
+ "pages": [
+  {
+   "id": "01-executive",
+   "title": "Executive overview",
+   "group": "Business",
+   "summary": "One headline number, KPIs, scorecard",
+   "fits": "company or product overview, leadership or board summary, monthly business review",
+   "questions": "Are we on plan? Which one number matters most? Which department needs attention?",
+   "data": "a headline measure by month with its target; a few KPIs with their previous value; scores by department",
+   "live": "https://dashboard-library-psi.vercel.app/dashboards/01-executive.html",
+   "sourceCode": "https://raw.githubusercontent.com/Nandan-k-s-27/dashboard-library/main/dashboards/01-executive.html",
+   "preview": "https://dashboard-library-psi.vercel.app/assets/previews/01-executive.png",
+   "reference": "https://dashboard-library-psi.vercel.app/reference/01-executive.md",
+   "cards": [
+    {
+     "id": "hero",
+     "title": "Revenue, year to date",
+     "width": 6,
+     "height": 150,
+     "kind": "html",
+     "tags": [
+      "KPI Cards",
+      "Executive Summary",
+      "Delta Indicators",
+      "Trend Indicators",
+      "Sparkline",
+      "Bento Grid",
+      "Visual Hierarchy"
+     ],
+     "use": "The single number the reader came for.",
+     "avoid": "More than one hero per screen.",
+     "design": "Largest type on the page, top-left, twice the width of other tiles."
+    },
+    {
+     "id": "orders",
+     "title": "Orders",
+     "width": 2,
+     "height": 150,
+     "kind": "html",
+     "tags": [
+      "Metric Cards",
+      "Delta Indicators",
+      "Sparkline",
+      "Card-Based Layout"
+     ],
+     "use": "A current value plus its direction.",
+     "avoid": "Arrows without saying what they compare to.",
+     "design": "Arrow color means good or bad, not up or down: rising churn is red."
+    },
+    {
+     "id": "aov",
+     "title": "Average order value",
+     "width": 2,
+     "height": 150,
+     "kind": "html",
+     "tags": [
+      "Metric Cards",
+      "Delta Indicators",
+      "Sparkline",
+      "Card-Based Layout"
+     ],
+     "use": "A current value plus its direction.",
+     "avoid": "Arrows without saying what they compare to.",
+     "design": "Arrow color means good or bad, not up or down: rising churn is red."
+    },
+    {
+     "id": "churn",
+     "title": "Churn rate",
+     "width": 2,
+     "height": 150,
+     "kind": "html",
+     "tags": [
+      "Metric Cards",
+      "Delta Indicators",
+      "Sparkline",
+      "Card-Based Layout"
+     ],
+     "use": "A current value plus its direction.",
+     "avoid": "Arrows without saying what they compare to.",
+     "design": "Arrow color means good or bad, not up or down: rising churn is red."
+    },
+    {
+     "id": "target",
+     "title": "Revenue vs target",
+     "sub": "Monthly, $K",
+     "width": 8,
+     "height": 260,
+     "kind": "chart",
+     "tags": [
+      "Line Chart",
+      "Target vs Actual",
+      "Hover Tooltips",
+      "Threshold Lines",
+      "Chart Annotations"
+     ],
+     "use": "Trend over time against a plan.",
+     "avoid": "Two y-axes. Both series here share one scale.",
+     "design": "Actual is solid and coloured; plan is grey and dashed so it recedes."
+    },
+    {
+     "id": "mix",
+     "title": "Revenue mix",
+     "sub": "Share of total",
+     "width": 4,
+     "height": 260,
+     "kind": "chart",
+     "tags": [
+      "Donut Chart",
+      "Interactive Legends"
+     ],
+     "use": "Part-to-whole with 6 slices or fewer.",
+     "avoid": "Comparing close values. Use bars for that.",
+     "design": "Total sits in the hole; 2px surface gap separates slices."
+    },
+    {
+     "id": "bullet",
+     "title": "Department scorecard",
+     "sub": "All regions. Actual bar, target tick, shaded bands = poor / ok / good",
+     "width": 6,
+     "height": 240,
+     "kind": "chart",
+     "tags": [
+      "Bullet Chart",
+      "Scorecards",
+      "Target vs Actual"
+     ],
+     "use": "Many actual-vs-target pairs in little space.",
+     "avoid": "A row of dials saying the same thing.",
+     "design": "Bands are greys so only the actual carries colour."
+    },
+    {
+     "id": "variance",
+     "title": "Variance to budget",
+     "sub": "All regions, $K above or below, by cost line",
+     "width": 6,
+     "height": 240,
+     "kind": "chart",
+     "tags": [
+      "Bar Chart",
+      "Variance Indicators"
+     ],
+     "use": "Showing over and under around zero.",
+     "avoid": "Rainbow colours; direction is the only message.",
+     "design": "Diverging pair: blue under budget, red over. Sorted by size."
+    },
+    {
+     "id": "compare",
+     "title": "This quarter vs last",
+     "sub": "All regions",
+     "width": 12,
+     "height": 90,
+     "kind": "html",
+     "tags": [
+      "Comparison Cards",
+      "Progress Indicators",
+      "Modular Layout"
+     ],
+     "use": "Before and after for a few headline measures.",
+     "avoid": "Making the reader subtract.",
+     "design": "Equal-width tiles, same internal order: name, now, before, progress."
+    }
+   ]
+  },
+  {
+   "id": "02-sales",
+   "title": "Sales performance",
+   "group": "Business",
+   "summary": "Cross-filtering bars, waterfall, Pareto",
+   "fits": "sales, revenue, e-commerce, retail, orders, CRM pipeline",
+   "questions": "Which region, product or seller drives revenue? What moved profit? What causes most complaints?",
+   "data": "orders or deals with date, region, product, seller, amount and stage; costs for a profit bridge; complaint causes",
+   "live": "https://dashboard-library-psi.vercel.app/dashboards/02-sales.html",
+   "sourceCode": "https://raw.githubusercontent.com/Nandan-k-s-27/dashboard-library/main/dashboards/02-sales.html",
+   "preview": "https://dashboard-library-psi.vercel.app/assets/previews/02-sales.png",
+   "reference": "https://dashboard-library-psi.vercel.app/reference/02-sales.md",
+   "cards": [
+    {
+     "id": "region",
+     "title": "Sales by region",
+     "sub": "Click a bar to filter",
+     "width": 4,
+     "height": 250,
+     "kind": "chart",
+     "tags": [
+      "Column Chart",
+      "Cross-Filtering",
+      "Linked Charts"
+     ],
+     "use": "Comparing a few categories; also a visual filter.",
+     "avoid": "A different colour per bar. One measure, one colour.",
+     "design": "Selected bar stays solid, others fade."
+    },
+    {
+     "id": "grouped",
+     "title": "Grouped: product by half-year",
+     "width": 4,
+     "height": 250,
+     "kind": "chart",
+     "tags": [
+      "Grouped Chart",
+      "Interactive Legends"
+     ],
+     "use": "Comparing 2 or 3 series within each category.",
+     "avoid": "More than 3 bars per group.",
+     "design": "2px gap between neighbours; legend top-left."
+    },
+    {
+     "id": "ranking",
+     "title": "Top sellers",
+     "sub": "Ranking with change in position",
+     "width": 4,
+     "height": 250,
+     "kind": "html",
+     "tags": [
+      "Ranking Cards"
+     ],
+     "use": "Named leaders, where exact order matters.",
+     "avoid": "Ranking more than about 10.",
+     "design": "Rank, name, inline meter, value: the eye scans one column at a time."
+    },
+    {
+     "id": "stacked",
+     "title": "Stacked columns: monthly composition",
+     "width": 8,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Stacked Chart",
+      "Drill-Down"
+     ],
+     "use": "Total and its composition over time.",
+     "avoid": "Comparing middle segments precisely; their baseline floats.",
+     "design": "2px surface gap between segments. Click a segment to drill into that month by region."
+    },
+    {
+     "id": "waterfall",
+     "title": "Profit bridge",
+     "sub": "How revenue becomes profit, $K",
+     "width": 4,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Waterfall Chart"
+     ],
+     "use": "Explaining how a start value turns into an end value.",
+     "avoid": "More than about 8 steps.",
+     "design": "Gains blue, losses red, totals grey."
+    },
+    {
+     "id": "pareto",
+     "title": "Pareto: complaint causes",
+     "sub": "Cumulative share labelled on each bar; dashed line marks the 80% cut",
+     "width": 6,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Pareto Chart",
+      "Threshold Lines"
+     ],
+     "use": "Finding the few causes behind most of the problem.",
+     "avoid": "The classic second y-axis. Both are expressed here in percent.",
+     "design": "Bars and cumulative line share one 0 to 100 scale."
+    },
+    {
+     "id": "funnel",
+     "title": "Sales pipeline",
+     "width": 3,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Funnel Chart"
+     ],
+     "use": "Drop-off through ordered stages.",
+     "avoid": "Stages that are not sequential.",
+     "design": "One hue, stronger = later stage (ordinal ramp)."
+    },
+    {
+     "id": "slope",
+     "title": "Slope: 2024 → 2025",
+     "sub": "Market share %",
+     "width": 3,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Slope Chart"
+     ],
+     "use": "Change between exactly two points in time.",
+     "avoid": "Many crossing lines of similar value.",
+     "design": "Name and value at both ends; no y-axis needed."
+    },
+    {
+     "id": "bump",
+     "title": "Bump chart: brand rank by quarter",
+     "width": 6,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Bump Chart"
+     ],
+     "use": "How ranking order changes over time.",
+     "avoid": "When the size of the gaps matters.",
+     "design": "Axis inverted so rank 1 is on top; labels at line ends."
+    },
+    {
+     "id": "marimekko",
+     "title": "Marimekko: segment size and mix",
+     "sub": "Column width = market size, height = product share",
+     "width": 6,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Marimekko Chart"
+     ],
+     "use": "Two part-to-whole questions at once.",
+     "avoid": "Readers who need exact comparisons.",
+     "design": "Surface-coloured 2px borders; labels only where they fit."
+    }
+   ]
+  },
+  {
+   "id": "03-markets",
+   "title": "Markets & forecasting",
+   "group": "Business",
+   "summary": "Candlestick, forecast, anomalies",
+   "fits": "stocks, crypto, trading, investment portfolio, any daily time series needing a forecast or anomaly detection",
+   "questions": "Where is the price or measure heading? Which points are unusual?",
+   "data": "a daily series: date, open, high, low, close, volume; or date and one value",
+   "live": "https://dashboard-library-psi.vercel.app/dashboards/03-markets.html",
+   "sourceCode": "https://raw.githubusercontent.com/Nandan-k-s-27/dashboard-library/main/dashboards/03-markets.html",
+   "preview": "https://dashboard-library-psi.vercel.app/assets/previews/03-markets.png",
+   "reference": "https://dashboard-library-psi.vercel.app/reference/03-markets.md",
+   "cards": [
+    {
+     "id": "candles",
+     "title": "Price (candlestick) with 20-day average",
+     "width": 12,
+     "height": 340,
+     "kind": "chart",
+     "tags": [
+      "Candlestick Chart",
+      "Date Range Picker",
+      "Zoom and Pan",
+      "Data Brushing",
+      "Dynamic Filtering"
+     ],
+     "use": "Open, high, low, close per period.",
+     "avoid": "Audiences who only need the closing trend.",
+     "design": "Up blue, down orange: safe for red-green colour blindness."
+    },
+    {
+     "id": "forecast",
+     "title": "Forecast: next 30 days",
+     "sub": "Holt trend smoothing with approximate 95% interval",
+     "width": 8,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Forecasting",
+      "Predictive Analytics",
+      "Time-Series Analysis",
+      "Area Chart",
+      "Chart Annotations"
+     ],
+     "use": "Projecting a trend while showing uncertainty.",
+     "avoid": "A forecast line with no interval.",
+     "design": "History solid, forecast dashed, interval a light wash of the same hue."
+    },
+    {
+     "id": "anomaly",
+     "title": "Anomaly detection",
+     "sub": "Daily change beyond ±2 standard deviations",
+     "width": 4,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Anomaly Detection",
+      "Threshold Lines"
+     ],
+     "use": "Flagging values outside the normal band.",
+     "avoid": "Flagging so many points that none stand out.",
+     "design": "Normal points grey, anomalies red and larger, limits dashed."
+    },
+    {
+     "id": "area",
+     "title": "Stacked area: assets under management",
+     "width": 8,
+     "height": 260,
+     "kind": "chart",
+     "tags": [
+      "Area Chart",
+      "Stacked Chart",
+      "Zoom and Pan"
+     ],
+     "use": "How a total and its parts evolve.",
+     "avoid": "Series that cross often.",
+     "design": "Surface-coloured seams between bands; largest series on the baseline."
+    },
+    {
+     "id": "volume",
+     "title": "Volume",
+     "sub": "Zoom is shared with the price chart",
+     "width": 4,
+     "height": 260,
+     "kind": "chart",
+     "tags": [
+      "Column Chart",
+      "Linked Charts"
+     ],
+     "use": "Activity behind a price move.",
+     "avoid": "Overlaying it on the price with a second axis.",
+     "design": "Separate panel, same date range: two measures, two charts."
+    }
+   ]
+  },
+  {
+   "id": "12-finance",
+   "title": "Finance & cash flow",
+   "group": "Business",
+   "summary": "P&L table, cash bridge, runway",
+   "fits": "accounting, budgeting, P&L, cash flow, startup runway, personal finance",
+   "questions": "Are we profitable? Where did cash go? How long will it last?",
+   "data": "income and expense lines by month with budget; opening and closing cash",
+   "live": "https://dashboard-library-psi.vercel.app/dashboards/12-finance.html",
+   "sourceCode": "https://raw.githubusercontent.com/Nandan-k-s-27/dashboard-library/main/dashboards/12-finance.html",
+   "preview": "https://dashboard-library-psi.vercel.app/assets/previews/12-finance.png",
+   "reference": "https://dashboard-library-psi.vercel.app/reference/12-finance.md",
+   "cards": [
+    {
+     "id": "fin-summary",
+     "title": "Headline numbers",
+     "width": 12,
+     "kind": "html",
+     "tags": [
+      "KPI Cards",
+      "Executive Summary",
+      "Delta Indicators",
+      "Sparkline"
+     ],
+     "use": "The four figures a finance review opens with.",
+     "avoid": "More than 5 tiles; the eye stops ranking them.",
+     "design": "Same order in every tile: label, value, change, trend."
+    },
+    {
+     "id": "pl",
+     "title": "Profit and loss",
+     "sub": "Click a group to expand",
+     "width": 7,
+     "kind": "html",
+     "tags": [
+      "Hierarchical Table",
+      "Expandable Rows",
+      "Variance Indicators",
+      "Conditional Formatting",
+      "Summary Footer"
+     ],
+     "use": "Exact values with a natural hierarchy.",
+     "avoid": "Charting what people need to quote to the dollar.",
+     "design": "Variance is signed and coloured by effect on profit."
+    },
+    {
+     "id": "cashbridge",
+     "title": "Cash bridge, this quarter",
+     "sub": "Opening to closing balance",
+     "width": 5,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Waterfall Chart"
+     ],
+     "use": "Explaining why the balance changed.",
+     "avoid": "Mixing flows and balances without marking totals.",
+     "design": "Inflows blue, outflows red, balances grey."
+    },
+    {
+     "id": "inout",
+     "title": "Money in vs money out",
+     "sub": "Monthly",
+     "width": 6,
+     "height": 260,
+     "kind": "chart",
+     "tags": [
+      "Line Chart",
+      "Hover Tooltips",
+      "Interactive Legends",
+      "Time-Series Analysis"
+     ],
+     "use": "Two flows in the same unit.",
+     "avoid": "A second y-axis.",
+     "design": "The gap between lines is the story; keep both on one scale."
+    },
+    {
+     "id": "runway",
+     "title": "Cash balance forecast",
+     "sub": "Solid is actual, dashed is projected with next year’s hiring plan; red line is the minimum reserve",
+     "width": 6,
+     "height": 260,
+     "kind": "chart",
+     "tags": [
+      "Forecasting",
+      "Threshold Lines",
+      "Chart Annotations"
+     ],
+     "use": "Showing when a limit will be reached.",
+     "avoid": "A projection that looks like measured data.",
+     "design": "Change line style, not hue, where the forecast starts."
+    }
+   ]
+  },
+  {
+   "id": "04-customer",
+   "title": "Customer journey",
+   "group": "Customers",
+   "summary": "Sankey, cohorts, retention",
+   "fits": "web or app analytics, user journey, conversion, retention study, survey of users",
+   "questions": "Where do visitors come from and drop off? Who stays? How do users switch between plans?",
+   "data": "events with user, date, source, step and outcome; sign-up date per user; device; satisfaction ratings",
+   "live": "https://dashboard-library-psi.vercel.app/dashboards/04-customer.html",
+   "sourceCode": "https://raw.githubusercontent.com/Nandan-k-s-27/dashboard-library/main/dashboards/04-customer.html",
+   "preview": "https://dashboard-library-psi.vercel.app/assets/previews/04-customer.png",
+   "reference": "https://dashboard-library-psi.vercel.app/reference/04-customer.md",
+   "cards": [
+    {
+     "id": "sankey",
+     "title": "Traffic flow: source → page → outcome",
+     "width": 8,
+     "height": 340,
+     "kind": "chart",
+     "tags": [
+      "Sankey Diagram"
+     ],
+     "use": "Where volume comes from and where it goes.",
+     "avoid": "Dozens of tiny links.",
+     "design": "Link width is volume; node labels sit beside nodes."
+    },
+    {
+     "id": "funnelan",
+     "title": "Funnel analysis: conversion by step",
+     "width": 4,
+     "height": 340,
+     "kind": "chart",
+     "tags": [
+      "Funnel Analysis",
+      "Bar Chart"
+     ],
+     "use": "Step conversion where the numbers matter more than the shape.",
+     "avoid": "Hiding the step-to-step rate.",
+     "design": "Horizontal bars are easier to read than a funnel; labels carry rate from previous step."
+    },
+    {
+     "id": "cohort",
+     "title": "Cohort analysis: % still active",
+     "sub": "Rows = signup month, columns = months since signup",
+     "width": 7,
+     "height": 320,
+     "kind": "chart",
+     "tags": [
+      "Cohort Analysis",
+      "Heatmap"
+     ],
+     "use": "Comparing retention of different signup groups.",
+     "avoid": "Rainbow scales.",
+     "design": "One hue, darker = more; value printed in every cell because it is a table."
+    },
+    {
+     "id": "retention",
+     "title": "Retention curves",
+     "width": 5,
+     "height": 320,
+     "kind": "chart",
+     "tags": [
+      "Retention Analysis",
+      "Line Chart"
+     ],
+     "use": "Where the curve flattens is your loyal base.",
+     "avoid": "Plotting every cohort at once.",
+     "design": "Three cohorts only; end labels replace a legend."
+    },
+    {
+     "id": "chord",
+     "title": "Chord: users switching between plans",
+     "width": 4,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Chord Diagram"
+     ],
+     "use": "Two-way flows among a few groups.",
+     "avoid": "Readers new to the form; a matrix is clearer.",
+     "design": "Ribbons translucent so overlaps stay readable."
+    },
+    {
+     "id": "pie",
+     "title": "Pie: device share",
+     "width": 4,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Pie Chart"
+     ],
+     "use": "2 to 5 slices with clearly different sizes.",
+     "avoid": "Similar slices, or more than 6.",
+     "design": "Labels outside with percent; no legend needed."
+    },
+    {
+     "id": "radar",
+     "title": "Radar: product satisfaction profile",
+     "width": 4,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Radar Chart"
+     ],
+     "use": "Comparing the shape of 2 or 3 profiles.",
+     "avoid": "Precise reading, or many series.",
+     "design": "Outline plus a faint wash."
+    }
+   ]
+  },
+  {
+   "id": "13-marketing",
+   "title": "Marketing performance",
+   "group": "Customers",
+   "summary": "Funnel, spend mix, CAC vs LTV",
+   "fits": "advertising, campaigns, channels, lead generation, social media",
+   "questions": "Which channel is worth its spend? Where do leads drop off? When do people engage?",
+   "data": "spend, visits, leads and customers by channel and campaign; lifetime value; engagement by day and hour",
+   "live": "https://dashboard-library-psi.vercel.app/dashboards/13-marketing.html",
+   "sourceCode": "https://raw.githubusercontent.com/Nandan-k-s-27/dashboard-library/main/dashboards/13-marketing.html",
+   "preview": "https://dashboard-library-psi.vercel.app/assets/previews/13-marketing.png",
+   "reference": "https://dashboard-library-psi.vercel.app/reference/13-marketing.md",
+   "cards": [
+    {
+     "id": "mk-summary",
+     "title": "Headline numbers",
+     "width": 12,
+     "kind": "html",
+     "tags": [
+      "KPI Cards",
+      "Delta Indicators",
+      "Trend Indicators",
+      "Progress Indicators"
+     ],
+     "use": "Volume, cost and efficiency side by side.",
+     "avoid": "Vanity counts with no cost beside them.",
+     "design": "Rising cost is red even though the arrow points up."
+    },
+    {
+     "id": "mk-funnel",
+     "title": "Visitor to customer",
+     "width": 4,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Funnel Chart",
+      "Funnel Analysis"
+     ],
+     "use": "Where people drop between ordered stages.",
+     "avoid": "Stages people can skip.",
+     "design": "One hue, stronger for later stages."
+    },
+    {
+     "id": "mk-spend",
+     "title": "Spend by channel",
+     "sub": "$K per month",
+     "width": 8,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Stacked Chart",
+      "Interactive Legends",
+      "Hover Tooltips"
+     ],
+     "use": "Total budget and its mix over time.",
+     "avoid": "More than about 6 segments; group the tail.",
+     "design": "Fixed hue per channel on every chart of this page."
+    },
+    {
+     "id": "mk-unit",
+     "title": "Cost vs lifetime value by campaign",
+     "sub": "Bubble size = customers won. Above the line pays back 3x.",
+     "width": 6,
+     "height": 320,
+     "kind": "chart",
+     "tags": [
+      "Bubble Chart",
+      "Scatter Plot",
+      "Threshold Lines"
+     ],
+     "use": "Three measures per item: two positions and a size.",
+     "avoid": "Encoding the key measure as size.",
+     "design": "Reference line turns position into a verdict; names label the points."
+    },
+    {
+     "id": "mk-time",
+     "title": "When people engage",
+     "sub": "Email click rate index by day and hour",
+     "width": 6,
+     "height": 320,
+     "kind": "chart",
+     "tags": [
+      "Heatmap",
+      "Hover Tooltips"
+     ],
+     "use": "Spotting patterns across two cycles.",
+     "avoid": "A rainbow scale.",
+     "design": "One hue ramp; darker means more."
+    },
+    {
+     "id": "mk-table",
+     "title": "Channel scorecard",
+     "sub": "Last 12 months. Click a row to show only that channel in the spend chart",
+     "width": 12,
+     "kind": "html",
+     "tags": [
+      "Scorecards",
+      "Heatmap Table",
+      "Summary Footer"
+     ],
+     "use": "Ranking channels on several measures at once.",
+     "avoid": "Colouring every column.",
+     "design": "Shade only the column that drives the decision."
+    }
+   ]
+  },
+  {
+   "id": "14-product",
+   "title": "Product & SaaS metrics",
+   "group": "Customers",
+   "summary": "Recurring revenue, retention, adoption",
+   "fits": "SaaS, subscriptions, app usage, membership",
+   "questions": "Is recurring revenue growing? Do users come back? Which features get used?",
+   "data": "subscriptions with plan and amount; daily and monthly active users; sign-up cohort; feature events",
+   "live": "https://dashboard-library-psi.vercel.app/dashboards/14-product.html",
+   "sourceCode": "https://raw.githubusercontent.com/Nandan-k-s-27/dashboard-library/main/dashboards/14-product.html",
+   "preview": "https://dashboard-library-psi.vercel.app/assets/previews/14-product.png",
+   "reference": "https://dashboard-library-psi.vercel.app/reference/14-product.md",
+   "cards": [
+    {
+     "id": "pd-summary",
+     "title": "Headline numbers",
+     "width": 12,
+     "kind": "html",
+     "tags": [
+      "KPI Cards",
+      "Metric Cards",
+      "Delta Indicators",
+      "Sparkline"
+     ],
+     "use": "Recurring revenue and usage at a glance.",
+     "avoid": "Cumulative totals that can only rise.",
+     "design": "Churn is red when it rises."
+    },
+    {
+     "id": "mrr",
+     "title": "MRR movement",
+     "sub": "$K gained above zero, lost below",
+     "width": 8,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Diverging Bar Chart",
+      "Stacked Chart",
+      "Interactive Legends"
+     ],
+     "use": "Separating growth from leakage.",
+     "avoid": "Showing only the net figure.",
+     "design": "Gains stack up, losses stack down from one zero line."
+    },
+    {
+     "id": "plans",
+     "title": "Accounts by plan",
+     "width": 4,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Donut Chart"
+     ],
+     "use": "A rough split into a few parts.",
+     "avoid": "More than 5 slices.",
+     "design": "Labels sit on the legend; the ring stays clean."
+    },
+    {
+     "id": "active",
+     "title": "Daily vs monthly active users",
+     "width": 6,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Area Chart",
+      "Time-Series Analysis",
+      "Zoom and Pan"
+     ],
+     "use": "Habit (daily) against reach (monthly).",
+     "avoid": "Reporting stickiness without both inputs.",
+     "design": "Drag the slider to narrow the range."
+    },
+    {
+     "id": "retention",
+     "title": "Retention by sign-up month",
+     "sub": "% of accounts still active",
+     "width": 6,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Cohort Analysis",
+      "Retention Analysis",
+      "Heatmap"
+     ],
+     "use": "Seeing whether newer cohorts stay longer.",
+     "avoid": "Averaging cohorts of different age.",
+     "design": "Empty cells stay empty; value printed in each cell."
+    },
+    {
+     "id": "adoption",
+     "title": "Feature adoption",
+     "sub": "% of active accounts using each feature in 30 days",
+     "width": 12,
+     "height": 240,
+     "kind": "chart",
+     "tags": [
+      "Bar Chart",
+      "Ranking Cards"
+     ],
+     "use": "Ranking many named items.",
+     "avoid": "Vertical columns with rotated names.",
+     "design": "Horizontal, sorted, one colour, value at the bar end."
+    }
+   ]
+  },
+  {
+   "id": "16-support",
+   "title": "Customer support",
+   "group": "Customers",
+   "summary": "Backlog, SLA, response times",
+   "fits": "helpdesk, ticketing, complaints, service requests",
+   "questions": "Is the backlog growing? Are we inside the SLA? When do requests arrive?",
+   "data": "tickets with created, first response and resolved times, channel, priority and rating",
+   "live": "https://dashboard-library-psi.vercel.app/dashboards/16-support.html",
+   "sourceCode": "https://raw.githubusercontent.com/Nandan-k-s-27/dashboard-library/main/dashboards/16-support.html",
+   "preview": "https://dashboard-library-psi.vercel.app/assets/previews/16-support.png",
+   "reference": "https://dashboard-library-psi.vercel.app/reference/16-support.md",
+   "cards": [
+    {
+     "id": "sp-summary",
+     "title": "Headline numbers",
+     "width": 12,
+     "kind": "html",
+     "tags": [
+      "KPI Cards",
+      "Delta Indicators"
+     ],
+     "use": "The state of the queue right now.",
+     "avoid": "Averages alone; response times are skewed, so use the median.",
+     "design": "Falling response time is green."
+    },
+    {
+     "id": "volume",
+     "title": "Created vs resolved",
+     "sub": "Tickets per week",
+     "width": 8,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Line Chart",
+      "Time-Series Analysis",
+      "Hover Tooltips"
+     ],
+     "use": "Whether the team keeps up.",
+     "avoid": "Plotting backlog on a second axis.",
+     "design": "Where resolved is under created, the backlog grows."
+    },
+    {
+     "id": "firstresponse",
+     "title": "Time to first response",
+     "sub": "Tickets by wait",
+     "width": 4,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Histogram",
+      "Statistical Distribution",
+      "Threshold Lines"
+     ],
+     "use": "Seeing the long tail an average hides.",
+     "avoid": "Unequal bins without labelling them.",
+     "design": "Dashed line marks the promised time."
+    },
+    {
+     "id": "csat",
+     "title": "Satisfaction by channel",
+     "sub": "% of ratings",
+     "width": 6,
+     "height": 260,
+     "kind": "chart",
+     "tags": [
+      "Stacked Chart",
+      "Bar Chart",
+      "Diverging Bar Chart"
+     ],
+     "use": "Comparing rating mix across groups.",
+     "avoid": "A pie per channel.",
+     "design": "Bad to good in red, grey, blue; every bar totals 100."
+    },
+    {
+     "id": "arrivals",
+     "title": "When tickets arrive",
+     "sub": "Use it to plan shifts",
+     "width": 6,
+     "height": 260,
+     "kind": "chart",
+     "tags": [
+      "Heatmap"
+     ],
+     "use": "Weekly rhythm of demand.",
+     "avoid": "Printing a number in every cell at this density.",
+     "design": "One hue; hover gives the count."
+    },
+    {
+     "id": "atrisk",
+     "title": "Tickets at risk of breaching SLA",
+     "width": 12,
+     "kind": "html",
+     "tags": [
+      "Conditional Formatting"
+     ],
+     "use": "A work list: what to pick up next.",
+     "avoid": "Colour as the only status signal.",
+     "design": "Sorted by time left; status has a symbol and a word."
+    }
+   ]
+  },
+  {
+   "id": "09-operations",
+   "title": "Real-time operations",
+   "group": "Operations",
+   "summary": "Gauges, live lines, calendar",
+   "fits": "live monitoring, IoT sensors, server or factory status, job queues",
+   "questions": "Is everything healthy right now? What is near its limit? Which days had incidents?",
+   "data": "a stream of timestamped readings with limits; status per service; event counts per day",
+   "live": "https://dashboard-library-psi.vercel.app/dashboards/09-operations.html",
+   "sourceCode": "https://raw.githubusercontent.com/Nandan-k-s-27/dashboard-library/main/dashboards/09-operations.html",
+   "preview": "https://dashboard-library-psi.vercel.app/assets/previews/09-operations.png",
+   "reference": "https://dashboard-library-psi.vercel.app/reference/09-operations.md",
+   "cards": [
+    {
+     "id": "gauge",
+     "title": "Gauge: CPU load",
+     "width": 3,
+     "height": 220,
+     "kind": "chart",
+     "tags": [
+      "Gauge Chart",
+      "Real-Time Monitoring",
+      "Micro Interactions"
+     ],
+     "use": "One reading against safe zones.",
+     "avoid": "A wall of gauges; a bullet chart is denser.",
+     "design": "Zones are status colours with numbers on the axis."
+    },
+    {
+     "id": "radial",
+     "title": "Radial gauge: uptime SLA",
+     "width": 3,
+     "height": 220,
+     "kind": "chart",
+     "tags": [
+      "Radial Gauge",
+      "Target vs Actual"
+     ],
+     "use": "Progress toward one target.",
+     "avoid": "A wall of gauges; a bullet chart is denser.",
+     "design": "Single arc, value in the middle."
+    },
+    {
+     "id": "circular",
+     "title": "Circular progress: daily jobs",
+     "width": 3,
+     "height": 220,
+     "kind": "html",
+     "tags": [
+      "Circular Progress",
+      "Progress Indicators"
+     ],
+     "use": "Completion of a fixed total.",
+     "avoid": "Values above 100%.",
+     "design": "Track is a light step of the fill hue."
+    },
+    {
+     "id": "progress",
+     "title": "Progress: capacity by cluster",
+     "width": 3,
+     "height": 220,
+     "kind": "html",
+     "tags": [
+      "Progress Indicators"
+     ],
+     "use": "Several meters compared.",
+     "avoid": "Colour alone for warnings.",
+     "design": "Icon and word appear past 80%."
+    },
+    {
+     "id": "rps",
+     "title": "Requests per second",
+     "width": 6,
+     "height": 220,
+     "kind": "chart",
+     "tags": [
+      "Line Chart",
+      "Real-Time Monitoring",
+      "Threshold Lines",
+      "Time-Series Analysis"
+     ],
+     "use": "The last few minutes of a signal.",
+     "avoid": "Animating so much that values cannot be read.",
+     "design": "Window slides; y-axis stays fixed so movement is honest."
+    },
+    {
+     "id": "latency",
+     "title": "Latency p95 (ms)",
+     "width": 6,
+     "height": 220,
+     "kind": "chart",
+     "tags": [
+      "Line Chart",
+      "Real-Time Monitoring",
+      "Threshold Lines",
+      "Time-Series Analysis"
+     ],
+     "use": "The last few minutes of a signal.",
+     "avoid": "Animating so much that values cannot be read.",
+     "design": "Window slides; y-axis stays fixed so movement is honest."
+    },
+    {
+     "id": "calendar",
+     "title": "Calendar heatmap: incidents per day, 2026",
+     "width": 12,
+     "height": 170,
+     "kind": "chart",
+     "tags": [
+      "Calendar Heatmap",
+      "Heatmap"
+     ],
+     "use": "Weekday and seasonal patterns.",
+     "avoid": "Short date ranges.",
+     "design": "One hue, 2px gaps between days."
+    },
+    {
+     "id": "status",
+     "title": "Service status",
+     "width": 8,
+     "kind": "html",
+     "tags": [
+      "Scorecards",
+      "Trend Indicators",
+      "Sparkline",
+      "Variance Indicators"
+     ],
+     "use": "Many services, one row each.",
+     "avoid": "Colour-only status dots.",
+     "design": "Dot plus word; sparkline beside the number."
+    },
+    {
+     "id": "skeleton",
+     "title": "Skeleton loading",
+     "width": 4,
+     "kind": "html",
+     "tags": [
+      "Skeleton Loading",
+      "Micro Interactions"
+     ],
+     "use": "First load, to hold the layout.",
+     "avoid": "Flashing skeletons on every refresh.",
+     "design": "Placeholder has the same shape as the content, so nothing jumps."
+    }
+   ]
+  },
+  {
+   "id": "19-reliability",
+   "title": "Service reliability",
+   "group": "Operations",
+   "summary": "Uptime, incidents, error budgets",
+   "fits": "SRE, uptime, incidents, API performance, DevOps",
+   "questions": "Did we meet the objective? How much error budget is left? How slow is the slowest request?",
+   "data": "availability by day; incidents with severity and duration; request latencies",
+   "live": "https://dashboard-library-psi.vercel.app/dashboards/19-reliability.html",
+   "sourceCode": "https://raw.githubusercontent.com/Nandan-k-s-27/dashboard-library/main/dashboards/19-reliability.html",
+   "preview": "https://dashboard-library-psi.vercel.app/assets/previews/19-reliability.png",
+   "reference": "https://dashboard-library-psi.vercel.app/reference/19-reliability.md",
+   "cards": [
+    {
+     "id": "sr-summary",
+     "title": "Headline numbers",
+     "width": 12,
+     "kind": "html",
+     "tags": [
+      "KPI Cards",
+      "Delta Indicators"
+     ],
+     "use": "Availability and recovery at a glance.",
+     "avoid": "Rounding 99.95% up to 100%.",
+     "design": "Fewer incidents and faster recovery are green."
+    },
+    {
+     "id": "uptime",
+     "title": "Uptime, last 60 days",
+     "sub": "One block per day; hover for detail",
+     "width": 8,
+     "kind": "html",
+     "tags": [
+      "Hover Tooltips"
+     ],
+     "use": "A status history people can scan.",
+     "avoid": "A line chart of a value that is almost always 100.",
+     "design": "Bad days are taller as well as coloured."
+    },
+    {
+     "id": "budget",
+     "title": "Error budget remaining",
+     "sub": "Allowed downtime not yet used",
+     "width": 4,
+     "kind": "html",
+     "tags": [
+      "Progress Indicators",
+      "Variance Indicators",
+      "Scorecards"
+     ],
+     "use": "Deciding whether to ship or to stabilise.",
+     "avoid": "Showing availability without the target.",
+     "design": "Label says what to do when the budget is low."
+    },
+    {
+     "id": "incidents",
+     "title": "Incidents by severity",
+     "width": 6,
+     "height": 260,
+     "kind": "chart",
+     "tags": [
+      "Stacked Chart",
+      "Column Chart",
+      "Interactive Legends"
+     ],
+     "use": "Count and seriousness over time.",
+     "avoid": "Treating severity as unrelated categories.",
+     "design": "Ordered ramp: stronger is more severe."
+    },
+    {
+     "id": "latency",
+     "title": "Latency percentiles",
+     "sub": "Milliseconds, last 24 hours",
+     "width": 6,
+     "height": 260,
+     "kind": "chart",
+     "tags": [
+      "Line Chart",
+      "Threshold Lines",
+      "Chart Annotations"
+     ],
+     "use": "Typical and worst-case experience together.",
+     "avoid": "Averaging percentiles across hosts.",
+     "design": "The spike is annotated where it happened."
+    },
+    {
+     "id": "log",
+     "title": "Recent incidents",
+     "sub": "Click a row for the cause",
+     "width": 12,
+     "kind": "html",
+     "tags": [
+      "Expandable Rows",
+      "Interactive Data Grid",
+      "Drill-Down"
+     ],
+     "use": "From a count to what actually happened.",
+     "avoid": "Blaming a person in the cause field.",
+     "design": "Cause and fix stay one click away."
+    }
+   ]
+  },
+  {
+   "id": "08-logistics",
+   "title": "Logistics & terrain",
+   "group": "Operations",
+   "summary": "Routes, GPS, satellite, contour",
+   "fits": "delivery, fleet, transport, GPS tracking, field sites, outdoor routes, terrain",
+   "questions": "Where are vehicles or sites? What route was taken? What does the ground look like?",
+   "data": "latitude, longitude and time; stops in order; warehouses and lanes; elevation grid",
+   "live": "https://dashboard-library-psi.vercel.app/dashboards/08-logistics.html",
+   "sourceCode": "https://raw.githubusercontent.com/Nandan-k-s-27/dashboard-library/main/dashboards/08-logistics.html",
+   "preview": "https://dashboard-library-psi.vercel.app/assets/previews/08-logistics.png",
+   "reference": "https://dashboard-library-psi.vercel.app/reference/08-logistics.md",
+   "cards": [
+    {
+     "id": "route",
+     "title": "Route map: delivery sequence",
+     "width": 6,
+     "height": 340,
+     "kind": "html",
+     "tags": [
+      "Route Map",
+      "Hover Tooltips",
+      "Zoom and Pan"
+     ],
+     "use": "The order and path of stops.",
+     "avoid": "Straight lines presented as road directions. These are schematic.",
+     "design": "One strong line, numbered stops."
+    },
+    {
+     "id": "gps",
+     "title": "GPS tracking: live vehicle",
+     "width": 6,
+     "height": 340,
+     "kind": "html",
+     "tags": [
+      "GPS Tracking Map",
+      "Real-Time Monitoring"
+     ],
+     "use": "Where is it now, and where has it been.",
+     "avoid": "Redrawing the whole map on every ping.",
+     "design": "Travelled path solid, planned path faint, current position largest."
+    },
+    {
+     "id": "satellite",
+     "title": "Satellite map: site assets",
+     "width": 4,
+     "height": 300,
+     "kind": "html",
+     "tags": [
+      "Satellite Map"
+     ],
+     "use": "When physical context matters.",
+     "avoid": "Busy imagery behind fine data.",
+     "design": "Bright markers with white rings."
+    },
+    {
+     "id": "terrain",
+     "title": "Terrain map: hill route",
+     "width": 4,
+     "height": 300,
+     "kind": "html",
+     "tags": [
+      "Terrain Map"
+     ],
+     "use": "Routes where elevation affects cost or risk.",
+     "avoid": "Dark overlays that hide the relief.",
+     "design": "Thick high-contrast line over topography."
+    },
+    {
+     "id": "netmap",
+     "title": "Network map: warehouses and lanes",
+     "width": 4,
+     "height": 300,
+     "kind": "html",
+     "tags": [
+      "Network Map"
+     ],
+     "use": "Topology on real geography.",
+     "avoid": "Drawing every possible pair.",
+     "design": "Line width = daily loads; hubs larger."
+    },
+    {
+     "id": "contour",
+     "title": "Contour map: elevation isolines (marching squares)",
+     "width": 12,
+     "height": 340,
+     "kind": "html",
+     "tags": [
+      "Contour Map"
+     ],
+     "use": "A continuous surface: elevation, pressure, temperature.",
+     "avoid": "Sparse data interpolated as if measured everywhere.",
+     "design": "One hue; darker lines are higher; values labelled."
+    }
+   ]
+  },
+  {
+   "id": "17-inventory",
+   "title": "Inventory & supply chain",
+   "group": "Operations",
+   "summary": "Reorder points, ABC, suppliers",
+   "fits": "stock, warehouse, supply chain, procurement, manufacturing materials",
+   "questions": "What must be reordered? Which items matter most? Which suppliers are late?",
+   "data": "items with stock, reorder point, daily use and value; suppliers with spend and on-time rate; shipments",
+   "live": "https://dashboard-library-psi.vercel.app/dashboards/17-inventory.html",
+   "sourceCode": "https://raw.githubusercontent.com/Nandan-k-s-27/dashboard-library/main/dashboards/17-inventory.html",
+   "preview": "https://dashboard-library-psi.vercel.app/assets/previews/17-inventory.png",
+   "reference": "https://dashboard-library-psi.vercel.app/reference/17-inventory.md",
+   "cards": [
+    {
+     "id": "iv-summary",
+     "title": "Headline numbers",
+     "width": 12,
+     "kind": "html",
+     "tags": [
+      "KPI Cards",
+      "Delta Indicators",
+      "Target vs Actual"
+     ],
+     "use": "Stock value, availability and supplier reliability.",
+     "avoid": "Unit counts across unlike products.",
+     "design": "Money and rates, which can be added and compared."
+    },
+    {
+     "id": "reorder",
+     "title": "Stock against reorder point",
+     "sub": "Bar = units on hand, tick = reorder point; red needs ordering",
+     "width": 6,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Bullet Chart",
+      "Target vs Actual",
+      "Threshold Lines",
+      "Conditional Formatting"
+     ],
+     "use": "Many items, each with its own threshold.",
+     "avoid": "One shared threshold line for unlike items.",
+     "design": "Only items under their point turn red, and the axis label says so."
+    },
+    {
+     "id": "abc",
+     "title": "ABC analysis",
+     "sub": "Cumulative % of stock value by product group",
+     "width": 6,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Pareto Chart",
+      "Area Chart",
+      "Threshold Lines"
+     ],
+     "use": "Deciding which items deserve close control.",
+     "avoid": "A second axis for the cumulative line.",
+     "design": "Share and cumulative share use one 0 to 100 scale."
+    },
+    {
+     "id": "suppliers",
+     "title": "Supplier reliability vs spend",
+     "sub": "Lower right = big spend, often late",
+     "width": 6,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Scatter Plot",
+      "Threshold Lines"
+     ],
+     "use": "Finding which suppliers to talk to first.",
+     "avoid": "A legend of many supplier colours.",
+     "design": "One colour, direct labels, a line at the on-time target."
+    },
+    {
+     "id": "cover",
+     "title": "Days of stock cover",
+     "sub": "Days left, projected at current demand",
+     "width": 6,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Line Chart",
+      "Forecasting",
+      "Predictive Analytics",
+      "Interactive Legends"
+     ],
+     "use": "When each product will run out.",
+     "avoid": "Projecting far past the lead time.",
+     "design": "Red line is the supplier lead time; order before crossing it."
+    },
+    {
+     "id": "inbound",
+     "title": "Inbound shipments",
+     "width": 12,
+     "kind": "html",
+     "tags": [
+      "Progress Indicators"
+     ],
+     "use": "Tracking a short list of arrivals.",
+     "avoid": "A progress bar with no expected date.",
+     "design": "Meter for stage, date and a worded status beside it."
+    }
+   ]
+  },
+  {
+   "id": "18-projects",
+   "title": "Project portfolio",
+   "group": "Teams",
+   "summary": "Gantt, burndown, risk matrix",
+   "fits": "project management, software sprints, construction schedule, portfolio tracking",
+   "questions": "Are projects on schedule? What is at risk? Who is overloaded?",
+   "data": "tasks with start, end, owner and status; story points by day; risks with likelihood and impact",
+   "live": "https://dashboard-library-psi.vercel.app/dashboards/18-projects.html",
+   "sourceCode": "https://raw.githubusercontent.com/Nandan-k-s-27/dashboard-library/main/dashboards/18-projects.html",
+   "preview": "https://dashboard-library-psi.vercel.app/assets/previews/18-projects.png",
+   "reference": "https://dashboard-library-psi.vercel.app/reference/18-projects.md",
+   "cards": [
+    {
+     "id": "pj-summary",
+     "title": "Headline numbers",
+     "width": 12,
+     "kind": "html",
+     "tags": [
+      "KPI Cards",
+      "Progress Indicators",
+      "Executive Summary"
+     ],
+     "use": "Portfolio health in one row.",
+     "avoid": "A single blended status that hides the bad one.",
+     "design": "Counts by state, then budget and delivery."
+    },
+    {
+     "id": "gantt",
+     "title": "Roadmap",
+     "sub": "Weeks from kickoff; dashed line is today",
+     "width": 12,
+     "height": 260,
+     "kind": "chart",
+     "tags": [
+      "Gantt Chart",
+      "Chart Annotations",
+      "Threshold Lines"
+     ],
+     "use": "Overlap, sequence and duration.",
+     "avoid": "Hundreds of tasks; show projects or milestones.",
+     "design": "Done portion solid, remaining faded; one hue."
+    },
+    {
+     "id": "burndown",
+     "title": "Sprint burndown",
+     "sub": "Story points remaining",
+     "width": 6,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Burndown Chart",
+      "Line Chart",
+      "Target vs Actual",
+      "Trend Indicators"
+     ],
+     "use": "Whether remaining work will finish in time.",
+     "avoid": "Hiding scope added mid-sprint.",
+     "design": "Ideal is grey and dashed; actual is solid."
+    },
+    {
+     "id": "risk",
+     "title": "Risk matrix",
+     "sub": "Likelihood by impact, 1 to 5",
+     "width": 6,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Scatter Plot",
+      "Heatmap"
+     ],
+     "use": "Triage: top right first.",
+     "avoid": "Implying precision; these are judgements.",
+     "design": "Zone shading is faint; risk names label the points."
+    },
+    {
+     "id": "portfolio",
+     "title": "Project status",
+     "width": 7,
+     "kind": "html",
+     "tags": [
+      "Scorecards",
+      "Conditional Formatting",
+      "Progress Indicators"
+     ],
+     "use": "One row per project with the same measures.",
+     "avoid": "Red, amber, green with no words.",
+     "design": "Symbol, word and colour together."
+    },
+    {
+     "id": "workload",
+     "title": "Team workload",
+     "sub": "% of capacity booked; over 100 is outlined",
+     "width": 5,
+     "kind": "html",
+     "tags": [
+      "Heatmap Table",
+      "Conditional Formatting"
+     ],
+     "use": "Spotting overbooked teams ahead of time.",
+     "avoid": "Tracking individuals on a shared screen.",
+     "design": "Teams, not people; overload gets an outline and a mark."
+    }
+   ]
+  },
+  {
+   "id": "15-people",
+   "title": "People & HR",
+   "group": "Teams",
+   "summary": "Headcount, attrition, hiring",
+   "fits": "HR, workforce, recruiting, employee surveys, school or team rosters",
+   "questions": "How many people, where, and are they staying? How is hiring going?",
+   "data": "employees with department, start and end date; survey scores; candidates by stage",
+   "live": "https://dashboard-library-psi.vercel.app/dashboards/15-people.html",
+   "sourceCode": "https://raw.githubusercontent.com/Nandan-k-s-27/dashboard-library/main/dashboards/15-people.html",
+   "preview": "https://dashboard-library-psi.vercel.app/assets/previews/15-people.png",
+   "reference": "https://dashboard-library-psi.vercel.app/reference/15-people.md",
+   "cards": [
+    {
+     "id": "hr-summary",
+     "title": "Headline numbers",
+     "width": 12,
+     "kind": "html",
+     "tags": [
+      "KPI Cards",
+      "Delta Indicators",
+      "Progress Indicators"
+     ],
+     "use": "Size, movement and hiring progress.",
+     "avoid": "Showing personal data on a shared screen.",
+     "design": "Aggregates only; no names anywhere on the page."
+    },
+    {
+     "id": "headcount",
+     "title": "Headcount by department",
+     "sub": "Stacked by contract type",
+     "width": 6,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Stacked Chart",
+      "Column Chart",
+      "Interactive Legends"
+     ],
+     "use": "Totals with a small number of parts.",
+     "avoid": "Stacking more than 3 or 4 types.",
+     "design": "Permanent sits on the baseline so it compares cleanly."
+    },
+    {
+     "id": "flow",
+     "title": "Joiners and leavers",
+     "sub": "People per month; leavers shown below zero",
+     "width": 6,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Diverging Bar Chart",
+      "Variance Indicators"
+     ],
+     "use": "Two opposing flows around zero.",
+     "avoid": "Two separate charts with different scales.",
+     "design": "Axis labels drop the minus sign; direction carries it."
+    },
+    {
+     "id": "tenure",
+     "title": "Tenure distribution",
+     "sub": "People by years of service",
+     "width": 4,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Histogram",
+      "Statistical Distribution"
+     ],
+     "use": "The shape of one numeric variable.",
+     "avoid": "Gaps between bins; they suggest categories.",
+     "design": "Touching bars with a thin surface gap."
+    },
+    {
+     "id": "engagement",
+     "title": "Engagement survey",
+     "sub": "Score out of 10, this year vs last",
+     "width": 4,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Radar Chart",
+      "Interactive Legends"
+     ],
+     "use": "Comparing two profiles on a few shared scales.",
+     "avoid": "More than 3 overlapping shapes.",
+     "design": "Outlines with light fill; all axes share one scale."
+    },
+    {
+     "id": "pipeline",
+     "title": "Hiring pipeline",
+     "sub": "Candidates in each stage by open role",
+     "width": 4,
+     "height": 280,
+     "kind": "html",
+     "tags": [
+      "Heatmap Table",
+      "Summary Footer",
+      "Conditional Formatting"
+     ],
+     "use": "Finding where each role is stuck.",
+     "avoid": "A funnel per role.",
+     "design": "Shade by count; an empty late stage stands out."
+    }
+   ]
+  },
+  {
+   "id": "05-statistics",
+   "title": "Statistics lab",
+   "group": "Chart types",
+   "summary": "Distributions, regression, correlation",
+   "fits": "exploratory data analysis, data science or ML project, research or experiment results, survey statistics",
+   "questions": "How is a variable distributed? How do groups differ? What correlates with what?",
+   "data": "one row per observation with several numeric columns and a few categories",
+   "live": "https://dashboard-library-psi.vercel.app/dashboards/05-statistics.html",
+   "sourceCode": "https://raw.githubusercontent.com/Nandan-k-s-27/dashboard-library/main/dashboards/05-statistics.html",
+   "preview": "https://dashboard-library-psi.vercel.app/assets/previews/05-statistics.png",
+   "reference": "https://dashboard-library-psi.vercel.app/reference/05-statistics.md",
+   "cards": [
+    {
+     "id": "histogram",
+     "title": "Histogram: response time (ms)",
+     "width": 4,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Histogram"
+     ],
+     "use": "Shape of one numeric variable.",
+     "avoid": "Gaps between bars; bins are continuous.",
+     "design": "Bars touch, with a 2px seam."
+    },
+    {
+     "id": "distribution",
+     "title": "Statistical distribution vs normal curve",
+     "width": 4,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Statistical Distribution"
+     ],
+     "use": "Checking whether data is roughly normal.",
+     "avoid": "Assuming it is without looking.",
+     "design": "Observed as bars, theory as a line, same unit."
+    },
+    {
+     "id": "box",
+     "title": "Box plot: score by team",
+     "width": 4,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Box Plot"
+     ],
+     "use": "Median, spread and outliers across groups.",
+     "avoid": "Audiences unfamiliar with quartiles; add a note.",
+     "design": "Light fill, solid outline. Note how it hides Team C’s two peaks."
+    },
+    {
+     "id": "violin",
+     "title": "Violin plot: same data, full shape",
+     "width": 4,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Violin Plot"
+     ],
+     "use": "When a distribution may have several peaks.",
+     "avoid": "Very small samples.",
+     "design": "Mirrored density with a median dot. Team C is clearly bimodal."
+    },
+    {
+     "id": "scatter",
+     "title": "Scatter plot with regression",
+     "sub": "Ad spend vs sales · slope 0.75 · R² 0.80",
+     "width": 4,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Scatter Plot",
+      "Regression Analysis",
+      "Data Brushing"
+     ],
+     "use": "Relationship between two numeric variables.",
+     "avoid": "Reading correlation as cause.",
+     "design": "Points small with a surface ring; fit line in neutral ink. Box-select with the toolbar."
+    },
+    {
+     "id": "residuals",
+     "title": "Residuals of that regression",
+     "width": 4,
+     "height": 280,
+     "kind": "chart",
+     "tags": [
+      "Regression Analysis"
+     ],
+     "use": "Checking the model: residuals should look like noise.",
+     "avoid": "Trusting R² alone.",
+     "design": "Zero line is the reference."
+    },
+    {
+     "id": "bubble",
+     "title": "Bubble chart: price, rating, units",
+     "width": 6,
+     "height": 320,
+     "kind": "chart",
+     "tags": [
+      "Bubble Chart"
+     ],
+     "use": "A third variable as area.",
+     "avoid": "Encoding value as radius; it exaggerates.",
+     "design": "Three categories maximum for scattered colours; translucent fills."
+    },
+    {
+     "id": "corr",
+     "title": "Correlation matrix",
+     "width": 6,
+     "height": 320,
+     "kind": "chart",
+     "tags": [
+      "Correlation Matrix",
+      "Heatmap"
+     ],
+     "use": "Scanning all pairwise relationships.",
+     "avoid": "A one-hue scale; correlation has two directions.",
+     "design": "Diverging blue ↔ red with grey at zero."
+    },
+    {
+     "id": "parallel",
+     "title": "Parallel coordinates: 6 attributes per car",
+     "width": 12,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Parallel Coordinates",
+      "Data Brushing",
+      "Interactive Legends"
+     ],
+     "use": "Patterns across many variables. Drag on an axis to filter lines.",
+     "avoid": "Using it without brushing.",
+     "design": "Thin translucent lines; legend isolates a class."
+    }
+   ]
+  },
+  {
+   "id": "06-hierarchy",
+   "title": "Hierarchy & networks",
+   "group": "Chart types",
+   "summary": "Treemap, sunburst, trees, graphs",
+   "fits": "org or category trees, file or budget breakdowns, dependency or relationship graphs, classification rules",
+   "questions": "What is the whole made of? How are items connected? Which rules lead to an outcome?",
+   "data": "parent-child rows with a size; or nodes and edges",
+   "live": "https://dashboard-library-psi.vercel.app/dashboards/06-hierarchy.html",
+   "sourceCode": "https://raw.githubusercontent.com/Nandan-k-s-27/dashboard-library/main/dashboards/06-hierarchy.html",
+   "preview": "https://dashboard-library-psi.vercel.app/assets/previews/06-hierarchy.png",
+   "reference": "https://dashboard-library-psi.vercel.app/reference/06-hierarchy.md",
+   "cards": [
+    {
+     "id": "treemap",
+     "title": "Treemap: headcount (click to drill down)",
+     "width": 6,
+     "height": 320,
+     "kind": "chart",
+     "tags": [
+      "Treemap",
+      "Drill-Down"
+     ],
+     "use": "Part-to-whole across two levels with many items.",
+     "avoid": "Comparing similar rectangles precisely.",
+     "design": "2px gaps between tiles, larger gaps between groups; breadcrumb to go back. Keyboard: the table below lists the same data."
+    },
+    {
+     "id": "sunburst",
+     "title": "Sunburst: the same hierarchy as rings",
+     "width": 6,
+     "height": 320,
+     "kind": "chart",
+     "tags": [
+      "Sunburst",
+      "Drill-Down",
+      "Expandable Visualizations"
+     ],
+     "use": "Showing depth: inner ring parents, outer ring children.",
+     "avoid": "More than 3 rings.",
+     "design": "Child inherits parent hue. Click a sector to expand it. Keyboard: the table below lists the same data."
+    },
+    {
+     "id": "dendrogram",
+     "title": "Dendrogram: product similarity clusters",
+     "width": 6,
+     "height": 340,
+     "kind": "chart",
+     "tags": [
+      "Dendrogram"
+     ],
+     "use": "Result of hierarchical clustering.",
+     "avoid": "Reading leaf order as ranking.",
+     "design": "Right-angle links; labels only on leaves."
+    },
+    {
+     "id": "decision",
+     "title": "Decision tree: will the customer renew?",
+     "width": 6,
+     "height": 340,
+     "kind": "chart",
+     "tags": [
+      "Decision Tree",
+      "Predictive Analytics",
+      "Expandable Visualizations"
+     ],
+     "use": "Explaining a rule-based prediction.",
+     "avoid": "Trees deeper than 3 or 4 levels.",
+     "design": "Leaf colour = outcome, plus the words, so colour is not the only cue. Click a node to fold it. Keyboard: Show data table lists every node."
+    },
+    {
+     "id": "force",
+     "title": "Force-directed graph",
+     "sub": "Drag nodes; hover to isolate neighbours",
+     "width": 6,
+     "height": 340,
+     "kind": "chart",
+     "tags": [
+      "Force-Directed Graph",
+      "Network Graph",
+      "Hover Tooltips",
+      "Zoom and Pan"
+     ],
+     "use": "Finding clusters and hubs.",
+     "avoid": "Hundreds of nodes without filtering.",
+     "design": "Node size = number of connections."
+    },
+    {
+     "id": "circular",
+     "title": "Network graph: circular layout",
+     "width": 6,
+     "height": 340,
+     "kind": "chart",
+     "tags": [
+      "Network Graph"
+     ],
+     "use": "Stable positions for comparing snapshots.",
+     "avoid": "Dense graphs.",
+     "design": "Same data and colours as beside: entity keeps its colour."
+    },
+    {
+     "id": "htable",
+     "title": "Hierarchical table with expandable rows",
+     "width": 12,
+     "kind": "html",
+     "tags": [
+      "Hierarchical Table",
+      "Expandable Rows",
+      "Summary Footer"
+     ],
+     "use": "Exact values with roll-ups.",
+     "avoid": "When the shape of the data is the message.",
+     "design": "Indent children; totals in the footer."
+    }
+   ]
+  },
+  {
+   "id": "07-geo",
+   "title": "World geo intelligence",
+   "group": "Chart types",
+   "summary": "Eleven map types",
+   "fits": "any data with country, city or coordinates: market coverage, demographics, shipments, public health",
+   "questions": "Where is it concentrated? How do places compare? What flows between them?",
+   "data": "country names or latitude and longitude, with a value; origin and destination for flows",
+   "live": "https://dashboard-library-psi.vercel.app/dashboards/07-geo.html",
+   "sourceCode": "https://raw.githubusercontent.com/Nandan-k-s-27/dashboard-library/main/dashboards/07-geo.html",
+   "preview": "https://dashboard-library-psi.vercel.app/assets/previews/07-geo.png",
+   "reference": "https://dashboard-library-psi.vercel.app/reference/07-geo.md",
+   "cards": [
+    {
+     "id": "choropleth",
+     "title": "Choropleth: adoption index by country",
+     "width": 6,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Choropleth Map"
+     ],
+     "use": "Rates or ratios by region.",
+     "avoid": "Raw counts; big countries dominate.",
+     "design": "One hue ramp; no-data stays grey."
+    },
+    {
+     "id": "bubblemap",
+     "title": "Bubble map: sales by city",
+     "width": 6,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Bubble Map"
+     ],
+     "use": "Totals at specific places.",
+     "avoid": "Heavy overlap.",
+     "design": "Area proportional to value, translucent."
+    },
+    {
+     "id": "pointmap",
+     "title": "Point map: individual events",
+     "width": 6,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Point Map"
+     ],
+     "use": "Where each thing happened.",
+     "avoid": "Thousands of overlapping points.",
+     "design": "Small dots, one colour."
+    },
+    {
+     "id": "clustermap",
+     "title": "Cluster map: counts that merge nearby points",
+     "width": 6,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Cluster Map"
+     ],
+     "use": "Many points at low zoom.",
+     "avoid": "Hiding that clusters are aggregates.",
+     "design": "Count printed in each circle."
+    },
+    {
+     "id": "geoheat",
+     "title": "Geographic heatmap",
+     "width": 6,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Geographic Heatmap"
+     ],
+     "use": "Intensity hot spots.",
+     "avoid": "When exact values matter.",
+     "design": "Blurred single-hue ramp over a grey base."
+    },
+    {
+     "id": "density",
+     "title": "Density map: events per grid cell",
+     "width": 6,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Density Map"
+     ],
+     "use": "Comparable counts per equal area.",
+     "avoid": "Cells so small they are just points.",
+     "design": "Square bins, sequential ramp with a legend."
+    },
+    {
+     "id": "hexbin",
+     "title": "Hexbin map",
+     "width": 6,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Hexbin Map"
+     ],
+     "use": "Density without square-grid bias.",
+     "avoid": "Unlabelled colour scale.",
+     "design": "Hexagons tile with even neighbour distance."
+    },
+    {
+     "id": "cartogram",
+     "title": "Cartogram: tile size = population",
+     "width": 6,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Cartogram"
+     ],
+     "use": "When land area would mislead.",
+     "avoid": "Readers who must locate precise borders.",
+     "design": "Squares keep rough geography; area shows population (millions)."
+    },
+    {
+     "id": "flowmap",
+     "title": "Flow map: shipments (width = volume)",
+     "width": 6,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Flow Map"
+     ],
+     "use": "Movement quantity from a hub.",
+     "avoid": "Many crossing flows.",
+     "design": "Width encodes volume; animated dot shows direction."
+    },
+    {
+     "id": "arcmap",
+     "title": "Arc map: connections between cities",
+     "width": 6,
+     "height": 300,
+     "kind": "chart",
+     "tags": [
+      "Arc Map"
+     ],
+     "use": "Which places are linked.",
+     "avoid": "Implying arcs are real routes.",
+     "design": "Thin arcs, endpoints labelled."
+    },
+    {
+     "id": "globe",
+     "title": "3D globe (drag to rotate)",
+     "width": 12,
+     "height": 420,
+     "kind": "html",
+     "tags": [
+      "3D Globe"
+     ],
+     "use": "Global context and great-circle relationships.",
+     "avoid": "Comparing values; half the world is always hidden.",
+     "design": "Ocean is the surface wash, land grey, points in one accent."
+    }
+   ]
+  },
+  {
+   "id": "10-datagrid",
+   "title": "Data grid workbench",
+   "group": "Chart types",
+   "summary": "Sortable grid, pivot, frozen columns",
+   "fits": "record browsing, admin tools, reporting tables, pivot analysis",
+   "questions": "Can I find, sort and total individual records?",
+   "data": "a flat table of records; two categories and a measure to pivot",
+   "live": "https://dashboard-library-psi.vercel.app/dashboards/10-datagrid.html",
+   "sourceCode": "https://raw.githubusercontent.com/Nandan-k-s-27/dashboard-library/main/dashboards/10-datagrid.html",
+   "preview": "https://dashboard-library-psi.vercel.app/assets/previews/10-datagrid.png",
+   "reference": "https://dashboard-library-psi.vercel.app/reference/10-datagrid.md",
+   "cards": [
+    {
+     "id": "datagrid",
+     "title": "Interactive data grid",
+     "sub": "Click headers to sort, a row to expand, the ID to drill through",
+     "width": 12,
+     "kind": "html",
+     "tags": [
+      "Interactive Data Grid",
+      "Expandable Rows",
+      "Summary Footer",
+      "Conditional Formatting",
+      "Drill-Through",
+      "Dynamic Filtering"
+     ],
+     "use": "Looking up and comparing individual records.",
+     "avoid": "Showing every row at once; paginate.",
+     "design": "Numbers right-aligned with tabular figures; header stays put; negative margin is red with a minus sign."
+    },
+    {
+     "id": "pivot",
+     "title": "Pivot table: revenue by region × product",
+     "width": 6,
+     "kind": "html",
+     "tags": [
+      "Pivot Table",
+      "Heatmap Table",
+      "Summary Footer"
+     ],
+     "use": "Two-dimension summaries.",
+     "avoid": "More than two nested dimensions on screen.",
+     "design": "Heat shading behind numbers, totals unshaded."
+    },
+    {
+     "id": "frozen",
+     "title": "Frozen column: scroll sideways",
+     "width": 6,
+     "kind": "html",
+     "tags": [
+      "Frozen Columns",
+      "Heatmap Table"
+     ],
+     "use": "Wide tables where the row name must stay visible.",
+     "avoid": "Freezing so much that little is left to scroll.",
+     "design": "Frozen column has the solid surface colour and a border."
+    }
+   ]
+  },
+  {
+   "id": "11-design",
+   "title": "Design system",
+   "group": "Reference",
+   "summary": "Colour, spacing, layout, chart chooser",
+   "fits": "read this for every project: chart chooser, color, spacing and layout rules",
+   "questions": "Which chart answers my question? How should the page be laid out?",
+   "data": "none",
+   "live": "https://dashboard-library-psi.vercel.app/dashboards/11-design.html",
+   "sourceCode": "https://raw.githubusercontent.com/Nandan-k-s-27/dashboard-library/main/dashboards/11-design.html",
+   "preview": "https://dashboard-library-psi.vercel.app/assets/previews/11-design.png",
+   "reference": "https://dashboard-library-psi.vercel.app/reference/11-design.md",
+   "cards": [
+    {
+     "id": "chooser",
+     "title": "Which chart? Start from the question",
+     "width": 12,
+     "kind": "html",
+     "tags": [
+      "Information Architecture",
+      "Visual Hierarchy"
+     ]
+    },
+    {
+     "id": "colors",
+     "title": "Color placement: four jobs, four palettes",
+     "width": 12,
+     "kind": "html",
+     "tags": [
+      "Light Mode",
+      "Dark Mode"
+     ]
+    },
+    {
+     "id": "spacing",
+     "title": "Spacing scale and padding rules",
+     "width": 6,
+     "kind": "html",
+     "tags": [
+      "Modular Layout",
+      "Card-Based Layout"
+     ]
+    },
+    {
+     "id": "rules",
+     "title": "Mark and chart rules",
+     "width": 6,
+     "kind": "html",
+     "tags": [
+      "Visual Hierarchy"
+     ]
+    },
+    {
+     "id": "bento",
+     "title": "Layout: bento grid",
+     "width": 4,
+     "kind": "html",
+     "tags": [
+      "Bento Grid",
+      "Information Architecture"
+     ],
+     "use": "Executive pages with a clear priority."
+    },
+    {
+     "id": "modular",
+     "title": "Layout: modular / card",
+     "width": 4,
+     "kind": "html",
+     "tags": [
+      "Modular Layout",
+      "Card-Based Layout"
+     ],
+     "use": "Peers of equal importance."
+    },
+    {
+     "id": "analyst",
+     "title": "Layout: analyst (filter rail + detail)",
+     "width": 4,
+     "kind": "html",
+     "tags": [
+      "Responsive Dashboard",
+      "Information Architecture"
+     ],
+     "use": "Exploration tools with many filters."
+    },
+    {
+     "id": "modes",
+     "title": "Light and dark, side by side",
+     "width": 6,
+     "kind": "html",
+     "tags": [
+      "Light Mode",
+      "Dark Mode"
+     ],
+     "design": "Dark is its own set of color steps, not an automatic inversion."
+    },
+    {
+     "id": "glass",
+     "title": "Glassmorphism",
+     "width": 6,
+     "kind": "html",
+     "tags": [
+      "Glassmorphism"
+     ],
+     "use": "A decorative header or a few KPI tiles.",
+     "avoid": "Behind dense charts; contrast suffers.",
+     "design": "Keep the panel at least 75% opaque so text stays readable."
+    },
+    {
+     "id": "bad",
+     "title": "Don’t: eight-slice pie",
+     "width": 6,
+     "height": 240,
+     "kind": "chart",
+     "tags": [],
+     "design": "Which is second largest? Nobody can tell."
+    },
+    {
+     "id": "good",
+     "title": "Do: sorted bars",
+     "width": 6,
+     "height": 240,
+     "kind": "chart",
+     "tags": [],
+     "design": "Same data, answered instantly."
+    }
+   ]
+  }
+ ]
+}
